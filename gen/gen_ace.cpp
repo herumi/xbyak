@@ -76,6 +76,7 @@ void putTop()
 		uint8_t code;
 		bool imm;
 	} tbl[] = {
+		// ACE 1
 		{ "top2bf16ps", T_F3|T_0F38|T_MUST_EVEX|T_W0, 0x5C, false },
 		{ "top4bssd",   T_F2|T_0F38|T_MUST_EVEX|T_W0, 0x5E, false },
 		{ "top4bsud",   T_F3|T_0F38|T_MUST_EVEX|T_W0, 0x5E, false },
@@ -87,6 +88,19 @@ void putTop()
 		{ "top4mxhbf8ps", T_F3|T_0F3A|T_MUST_EVEX|T_W0, 0x8D, true },
 		{ "top4mxhf8ps",  T_66|T_0F3A|T_MUST_EVEX|T_W0, 0x8D, true },
 		{ "top4mxbssps",  T_F2|T_0F3A|T_MUST_EVEX|T_W0, 0x8F, true },
+
+		// ACE 2
+		{ "top2phps",     T_F2|T_0F38|T_MUST_EVEX|T_W0, 0x5C, false },
+		{ "top4mxbsups",  T_F3|T_0F3A|T_MUST_EVEX|T_W0, 0x8F, true },
+		{ "top4mxbusps",  T_66|T_0F3A|T_MUST_EVEX|T_W0, 0x8F, true },
+		{ "top4mxbuups",  T_0F3A|T_MUST_EVEX|T_W0,      0x8F, true },
+		{ "top8fmxbf4ps", T_F3|T_0F3A|T_MUST_EVEX|T_W0, 0x8C, true },
+		{ "top8fmxnssps", T_F2|T_0F3A|T_MUST_EVEX|T_W0, 0x8E, true },
+		{ "top8fmxnsups", T_F3|T_0F3A|T_MUST_EVEX|T_W0, 0x8E, true },
+		{ "top8fmxnusps", T_66|T_0F3A|T_MUST_EVEX|T_W0, 0x8E, true },
+		{ "top8fmxnuups", T_0F3A|T_MUST_EVEX|T_W0,      0x8E, true },
+		{ "top1ps",       T_0F38|T_MUST_EVEX|T_ER_Z|T_W0, 0x48, false },
+		// { "top1pd" } entry is added explicitly in the generator due to odd-guards needed
 	};
 	for (size_t i = 0; i < NUM_OF_ARRAY(tbl); i++) {
 		const Tbl& t = tbl[i];
@@ -97,6 +111,9 @@ void putTop()
 			printf("void %s(const Tmm& t1, const Zmm& z2, const Zmm& z3) { opVex(t1, &z3, z2, %s, 0x%02X); }\n", t.name, s.c_str(), t.code);
 		}
 	}
+	// A-source is the zmm pair (z2, z2+1); z2 must be even
+	std::string s = type2String(T_F2|T_0F38|T_MUST_EVEX|T_ER_Z|T_EW1);
+	printf("void top1pd(const Tmm& t1, const Zmm& z2, const Zmm& z3) { if (z2.getIdx() & 1) XBYAK_THROW(ERR_BAD_COMBINATION) opVex(t1, &z3, z2, %s, 0x48); }\n", s.c_str());
 }
 
 void putFp8()

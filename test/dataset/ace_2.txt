@@ -1,0 +1,102 @@
+top2phps(tmm1, zmm0, zmm0);
+top2phps(tmm2, zmm8, zmm8);
+top2phps(tmm3, zmm16, zmm16);
+top2phps(tmm4, zmm24, zmm24);
+top2phps(tmm1, zmm0, zmm24);
+top2phps(tmm2, zmm8, zmm16);
+top2phps(tmm3, zmm16, zmm8);
+top2phps(tmm4, zmm24, zmm0);
+
+top4mxbsups(tmm1, zmm0, zmm0, 0x00);
+top4mxbsups(tmm2, zmm8, zmm8, 0x12);
+top4mxbsups(tmm3, zmm16, zmm16, 0x2D);
+top4mxbsups(tmm4, zmm24, zmm24, 0x3F);
+top4mxbsups(tmm1, zmm0, zmm24, 0x3F);
+top4mxbsups(tmm2, zmm8, zmm16, 0x2D);
+top4mxbsups(tmm3, zmm16, zmm8, 0x12);
+top4mxbsups(tmm4, zmm24, zmm0, 0x00);
+
+top4mxbusps(tmm1, zmm0, zmm0, 0x00);
+top4mxbusps(tmm2, zmm8, zmm8, 0x12);
+top4mxbusps(tmm3, zmm16, zmm16, 0x2D);
+top4mxbusps(tmm4, zmm24, zmm24, 0x3F);
+top4mxbusps(tmm1, zmm0, zmm24, 0x3F);
+top4mxbusps(tmm2, zmm8, zmm16, 0x2D);
+top4mxbusps(tmm3, zmm16, zmm8, 0x12);
+top4mxbusps(tmm4, zmm24, zmm0, 0x00);
+
+top4mxbuups(tmm1, zmm0, zmm0, 0x00);
+top4mxbuups(tmm2, zmm8, zmm8, 0x12);
+top4mxbuups(tmm3, zmm16, zmm16, 0x2D);
+top4mxbuups(tmm4, zmm24, zmm24, 0x3F);
+top4mxbuups(tmm1, zmm0, zmm24, 0x3F);
+top4mxbuups(tmm2, zmm8, zmm16, 0x2D);
+top4mxbuups(tmm3, zmm16, zmm8, 0x12);
+top4mxbuups(tmm4, zmm24, zmm0, 0x00);
+
+top8fmxbf4ps(tmm1, zmm0, zmm0, 0x00);
+top8fmxbf4ps(tmm2, zmm8, zmm8, 0x12);
+top8fmxbf4ps(tmm3, zmm16, zmm16, 0x2D);
+top8fmxbf4ps(tmm4, zmm24, zmm24, 0x3F);
+top8fmxbf4ps(tmm1, zmm0, zmm24, 0x3F);
+top8fmxbf4ps(tmm2, zmm8, zmm16, 0x2D);
+top8fmxbf4ps(tmm3, zmm16, zmm8, 0x12);
+top8fmxbf4ps(tmm4, zmm24, zmm0, 0x00);
+
+top8fmxnssps(tmm1, zmm0, zmm0, 0x00);
+top8fmxnssps(tmm2, zmm8, zmm8, 0x12);
+top8fmxnssps(tmm3, zmm16, zmm16, 0x2D);
+top8fmxnssps(tmm4, zmm24, zmm24, 0x3F);
+top8fmxnssps(tmm1, zmm0, zmm24, 0x3F);
+top8fmxnssps(tmm2, zmm8, zmm16, 0x2D);
+top8fmxnssps(tmm3, zmm16, zmm8, 0x12);
+top8fmxnssps(tmm4, zmm24, zmm0, 0x00);
+
+top8fmxnsups(tmm1, zmm0, zmm0, 0x00);
+top8fmxnsups(tmm2, zmm8, zmm8, 0x12);
+top8fmxnsups(tmm3, zmm16, zmm16, 0x2D);
+top8fmxnsups(tmm4, zmm24, zmm24, 0x3F);
+top8fmxnsups(tmm1, zmm0, zmm24, 0x3F);
+top8fmxnsups(tmm2, zmm8, zmm16, 0x2D);
+top8fmxnsups(tmm3, zmm16, zmm8, 0x12);
+top8fmxnsups(tmm4, zmm24, zmm0, 0x00);
+
+top8fmxnusps(tmm1, zmm0, zmm0, 0x00);
+top8fmxnusps(tmm2, zmm8, zmm8, 0x12);
+top8fmxnusps(tmm3, zmm16, zmm16, 0x2D);
+top8fmxnusps(tmm4, zmm24, zmm24, 0x3F);
+top8fmxnusps(tmm1, zmm0, zmm24, 0x3F);
+top8fmxnusps(tmm2, zmm8, zmm16, 0x2D);
+top8fmxnusps(tmm3, zmm16, zmm8, 0x12);
+top8fmxnusps(tmm4, zmm24, zmm0, 0x00);
+
+top8fmxnuups(tmm1, zmm0, zmm0, 0x00);
+top8fmxnuups(tmm2, zmm8, zmm8, 0x12);
+top8fmxnuups(tmm3, zmm16, zmm16, 0x2D);
+top8fmxnuups(tmm4, zmm24, zmm24, 0x3F);
+top8fmxnuups(tmm1, zmm0, zmm24, 0x3F);
+top8fmxnuups(tmm2, zmm8, zmm16, 0x2D);
+top8fmxnuups(tmm3, zmm16, zmm8, 0x12);
+top8fmxnuups(tmm4, zmm24, zmm0, 0x00);
+
+top1ps(tmm1, zmm0, zmm0);
+top1ps(tmm2, zmm8, zmm8);
+top1ps(tmm3, zmm16, zmm16);
+top1ps(tmm4, zmm24, zmm24);
+top1ps(tmm1, zmm0, zmm24);
+top1ps(tmm2, zmm8, zmm16);
+top1ps(tmm1, zmm2, zmm3|T_rn_sae);
+top1ps(tmm2, zmm8, zmm9|T_rd_sae);
+top1ps(tmm3, zmm16, zmm17|T_ru_sae);
+top1ps(tmm4, zmm24, zmm25|T_rz_sae);
+
+top1pd(tmm1, zmm0, zmm0);
+top1pd(tmm2, zmm8, zmm8);
+top1pd(tmm3, zmm16, zmm16);
+top1pd(tmm4, zmm24, zmm24);
+top1pd(tmm1, zmm0, zmm24);
+top1pd(tmm2, zmm8, zmm16);
+top1pd(tmm1, zmm2, zmm3|T_rn_sae);
+top1pd(tmm2, zmm8, zmm9|T_rd_sae);
+top1pd(tmm3, zmm16, zmm17|T_ru_sae);
+top1pd(tmm4, zmm24, zmm25|T_rz_sae);
