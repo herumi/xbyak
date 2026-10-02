@@ -1,5 +1,4 @@
 #include <stdio.h>
-#define XBYAK_ENABLE_OMITTED_OPERAND
 #include "xbyak/xbyak.h"
 #define CYBOZU_TEST_DISABLE_AUTO_RUN
 #include "cybozu/test.hpp"

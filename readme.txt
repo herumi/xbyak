@@ -135,11 +135,12 @@ vaddps(xmm2, xmm3, ptr [rax]); // メモリアクセスはptrで
 vfmadd231pd(xmm1, xmm2, xmm3); // xmm1 <- (xmm2 * xmm3) + xmm1
 
 *注意*
-デスティネーションの省略形はサポートされなくなりました。
+3オペランド命令ではデスティネーションを省略した2オペランド形式も使えます。
 
-vaddps(xmm2, xmm3); // xmm2 <- xmm2 + xmm3
+vaddps(xmm2, xmm3); // xmm2 <- xmm2 + xmm3 ; vaddps(xmm2, xmm2, xmm3)と同じ
+vpaddd(xmm2, xmm3); // xmm2 <- xmm2 + xmm3 ; vpaddd(xmm2, xmm2, xmm3)と同じ
 
-XBYAK_ENABLE_OMITTED_OPERANDを定義すると使えますが、将来はそれも非サポートになるでしょう。
+XBYAK_ENABLE_OMITTED_OPERANDを定義する必要はなくなりました(定義しても無視されます)。
 
 ・AVX-512
 
