@@ -327,23 +327,15 @@ private:
 		put("jmp", MEM);
 		put("jmp", MEM);
 		put("call", MEM|MEM_ONLY_DISP);
-#ifndef USE_YASM
 		// call(ptr [getCode() + 5]); means to construct the opecode of "call"
 		// after calling getCode().
-		// Its behavior is same as NASM(MASM). YASM makes different opecode.
+		// Its behavior is same as NASM(MASM).
 		put("call", "getCode() + 5", "$ + 5");
-#endif
 
 #ifdef XBYAK64
 		put("jmp", "ptr[(void*)0x12345678]", "[abs 0x12345678]");
 		put("call", "ptr[(void*)0x12345678]", "[abs 0x12345678]");
-#ifdef USE_YASM
-		put("jmp", "ptr[rip + 0x12345678]", "[rip+0x12345678]");
-		put("call", "ptr[rip + 0x12345678]", "[rip+0x12345678]");
-		put("call", "ptr[rip -23]", "[rip-23]");
-		put("call", "ptr[rip -23+56]", "[rip-23+56]");
-#else
-		// bug of yasm?
+		// see not_nasm in misc.cpp for ptr[rip + disp]
 		if (isXbyak_) {
 			puts("{ Label label0;");
 			puts("L(label0);");
@@ -353,7 +345,6 @@ private:
 			puts("label0:");
 			puts("pshufb xmm14, [rel label0]");
 		}
-#endif
 #endif
 	}
 	void putFarJmp() const
@@ -846,33 +837,6 @@ private:
 		put("pop", REG32|MEM32);
 #endif
 	}
-	void putPushPop8_16() const
-	{
-		const struct {
-			int b;
-			uint32_t v;
-		} tbl[] = {
-			{ 8, 0x7f },
-			{ 8, 0x80 },
-			{ 8, 0xff },
-			{ 8, 0x100 },
-			{ 8, 0x12345 },
-			{ 16, 0x7fff },
-			{ 16, 0x8000 },
-			{ 16, 0xffff },
-			{ 16, 0x10000 },
-			{ 16, 0x12345 },
-		};
-		for (size_t i = 0; i < NUM_OF_ARRAY(tbl); i++) {
-			const char *b = tbl[i].b == 8 ? "byte" : "word";
-			uint32_t v = tbl[i].v;
-			if (isXbyak_) {
-				printf("push(%s, 0x%x);dump();\n", b, v);
-			} else {
-				printf("push %s 0x%x\n", b, v);
-			}
-		}
-	}
 	void putTest() const
 	{
 		const char *p = "test";
@@ -1152,8 +1116,9 @@ private:
 			}
 		}
 		put("extractps", REG32e|MEM, XMM, IMM);
-		put("pextrw", REG32e|MEM, XMM, IMM); // pextrw for REG32 is for MMX2
-		put("pextrb", REG32e|MEM, XMM, IMM);
+		// NASM 3 omits REX.W for REG64. see not_nasm in misc.cpp
+		put("pextrw", REG32|MEM, XMM, IMM); // pextrw for REG32 is for MMX2
+		put("pextrb", REG32|MEM, XMM, IMM);
 		put("pextrd", REG32|MEM, XMM, IMM);
 
 		put("insertps", XMM, XMM|MEM, IMM);
@@ -1161,8 +1126,10 @@ private:
 		put("pinsrd", XMM, REG32|MEM, IMM);
 		put("movntdqa", XMM, MEM);
 		put("crc32", REG32, REG8|REG16|REG32|MEM8|MEM16|MEM32);
-		put("crc32", REG64, REG64|REG8|MEM8);
 #ifdef XBYAK64
+		// NASM 3 omits REX.W for (REG64, REG8|MEM8). see not_nasm in misc.cpp
+		// REG64 is 0 on 32-bit and VC treats it as a null pointer constant (C2666)
+		put("crc32", REG64, REG64);
 		put("pextrq", REG64|MEM, XMM, IMM);
 		put("pinsrq", XMM, REG64|MEM, IMM);
 #endif
@@ -1882,7 +1849,6 @@ private:
 	}
 	void putFMA2()
 	{
-#ifdef USE_YASM
 		put("vextractf128", XMM | MEM, YMM, IMM);
 		put("vextracti128", XMM | MEM, YMM, IMM);
 		put("vmaskmovps", MEM, YMM, YMM);
@@ -1894,14 +1860,13 @@ private:
 		put("vmovsldup", XMM, XMM | MEM);
 		put("vmovsldup", YMM, YMM | MEM);
 
-		// QQQ:nasm is wrong
 		put("vpcmpeqq", XMM, XMM | MEM);
 		put("vpcmpeqq", XMM, XMM, XMM | MEM);
 		put("vpcmpgtq", XMM, XMM | MEM);
 		put("vpcmpgtq", XMM, XMM, XMM | MEM);
 
-		put("vmovntps", MEM, XMM | YMM); // nasm error
-#else
+		put("vmovntps", MEM, XMM | YMM);
+
 		put("vmaskmovps", XMM, XMM, MEM);
 		put("vmaskmovps", YMM, YMM, MEM);
 
@@ -1910,7 +1875,6 @@ private:
 
 		put("vmaskmovps", MEM, XMM, XMM);
 		put("vmaskmovpd", MEM, XMM, XMM);
-#endif
 	}
 	void putCmp()
 	{
@@ -1934,22 +1898,6 @@ private:
 				put(p, YMM, YMM | MEM);
 				put(p, YMM, YMM, YMM | MEM);
 			}
-		}
-	}
-	void putRip()
-	{
-		const char tbl[][2][64] = {
-			{ "mov(byte [rip - 10], 3);dump();", "mov byte [rip - 10], 3" },
-			{ "mov(word [rip - 10], 3);dump();", "mov word [rip - 10], 3" },
-			{ "mov(dword[rip - 10], 3);dump();", "mov dword [rip - 10], 3" },
-			{ "mov(qword [rip - 10], 3);dump();", "mov qword [rip - 10], 3" },
-			{ "mov(ptr [rip - 10], al);dump();", "mov byte [rip - 10], al" },
-			{ "mov(ptr [rip - 10], ax);dump();", "mov word [rip - 10], ax" },
-			{ "mov(ptr [rip - 10], eax);dump();", "mov dword [rip - 10], eax" },
-			{ "mov(ptr [rip - 10], rax);dump();", "mov qword [rip - 10], rax" },
-		};
-		for (size_t i = 0; i < NUM_OF_ARRAY(tbl); i++) {
-			puts(tbl[i][isXbyak_ ? 0 : 1]);
 		}
 	}
 public:
@@ -2110,11 +2058,13 @@ public:
 				};
 				for (size_t j = 0; j < NUM_OF_ARRAY(op1Tbl); j++) {
 					const char *op1 = op1Tbl[j];
+					// NASM 3 omits REX.W for mov r64, seg. see not_nasm in misc.cpp
+					const bool toReg64 = strcmp(op1, "r9") == 0;
 					if (isXbyak_) {
-						printf("mov(%s, %s); dump();\n", op1, seg);
+						if (!toReg64) printf("mov(%s, %s); dump();\n", op1, seg);
 						printf("mov(%s, %s); dump();\n", seg, op1);
 					} else {
-						printf("mov %s, %s\n", op1, seg);
+						if (!toReg64) printf("mov %s, %s\n", op1, seg);
 						printf("mov %s, %s\n", seg, op1);
 					}
 				}
@@ -2142,54 +2092,50 @@ public:
 			}
 		}
 	}
-	// NASM 3 changes some encoding of movsx, xchg, so test them by YASM
-	void putNASMtoYASM()
+	/*
+		NASM 3 changes some encoding of movsx, xchg.
+		movsx eax, ax / movsx ax, al / movsxd rax, eax => cwde / cbw / cdqe
+		xchg reg, reg => reg and r/m of ModRM are swapped
+		see not_nasm in misc.cpp for them
+	*/
+	void putMovsxXchg()
 	{
-		{
-			const char tbl[][8] = {
-				"movsx",
-				"movzx",
-			};
-			for (size_t i = 0; i < NUM_OF_ARRAY(tbl); i++) {
-				const char *p = tbl[i];
-				put(p, REG64, REG16|REG8|MEM8|MEM16);
-				put(p, REG32, REG16|REG8|MEM8|MEM16);
-				put(p, REG16, REG8|MEM8);
-				put(p, "eax, ah");
-			}
-		}
+		put("movzx", REG64, REG16|REG8|MEM8|MEM16);
+		put("movzx", REG32, REG16|REG8|MEM8|MEM16);
+		put("movzx", REG16, REG8|MEM8);
+		put("movzx", "eax, ah");
+
+		put("movsx", REG64, REG16|REG8|MEM8|MEM16);
+		put("movsx", _REG32|REG32_2, REG16|REG8|MEM8|MEM16);
+		put("movsx", EAX, _REG16|REG16_2|REG8|MEM8|MEM16);
+		put("movsx", _REG16|REG16_2, REG8|MEM8);
+		put("movsx", AX, _REG8|REG8_2|MEM8);
+		put("movsx", "eax, ah");
 #ifdef XBYAK64
-		put("movsxd", REG64, REG32|MEM32);
+		put("movsxd", _REG64|_REG64_2, REG32|MEM32);
+		put("movsxd", RAX, _REG32|REG32_2|MEM32);
 #endif
-		put("xchg", REG8, REG8|MEM);
-		put("xchg", REG16, REG16|MEM);
-		put("xchg", REG32, REG32|MEM);
-		put("xchg", _REG64|_REG64_2, REG64|MEM);
-		put("xchg", "cl, bl");
-		put("xchg", "cl, al");
-		put("xchg", "al, bl");
-		put("xchg", "di, si");
-		put("xchg", "ecx, ebp");
+		put("xchg", REG8, MEM);
+		put("xchg", REG16, MEM);
+		put("xchg", REG32, MEM);
+		put("xchg", _REG64|_REG64_2, MEM);
 	}
 	void put()
 	{
-#ifdef USE_YASM
-		putNASMtoYASM();
-#endif
+		putMovsxXchg();
 
 #ifdef USE_AVX
 
 		separateFunc();
 		putFMA2();
 
-#ifdef USE_YASM
 		putGprR_R_RM();
 		putGprR_RM_R();
 		putGprR_RM();
 		putGprOtherwise();
 		putGather();
 		putGatherAll();
-#else
+		separateFunc();
 		putAVX1();
 		separateFunc();
 		putAVX2();
@@ -2210,22 +2156,18 @@ public:
 		separateFunc();
 		putFMA();
 		putSHA();
-#endif
 
 #else // USE_AVX
 
 		putJmp();
 		putFarJmp();
 
-#ifdef USE_YASM
-
 		putSSSE3();
 		putSSE4_1();
 		separateFunc();
 		putSSE4_2();
-		putSeg(); // same behavior as yasm for mov rax, cx
-		putPushPop8_16();
-#else
+		separateFunc();
+		putSeg();
 		putSIMPLE();
 		putVpclmulqdq();
 		putReg1();
@@ -2264,16 +2206,11 @@ public:
 		putFpuFpu();
 		putCmp();
 		putMPX();
-#endif
 
 #if defined(XBYAK64) && !defined(__ILP32__)
 
-#ifdef USE_YASM
-		putRip();
-#else
 		putMov64();
 		putMovImm64();
-#endif
 
 #endif // XBYAK64
 

@@ -1,4 +1,5 @@
 # History
+* 2026/Dec/10 ver 7.47 change disp8N of bsrmov{h,l,f} from 1 to 64 according to xed v2026.11.29 and support bsrinit() without bsr0
 * 2026/Nov/20 ver 7.46
   - add vpmldsabflydq and cpuid detection of AVX10_VPMLDSABFLYDQ
   - use REX2 instead of EVEX without NF/ZU/ND (imul, lzcnt, tzcnt, popcnt, shld, shrd)

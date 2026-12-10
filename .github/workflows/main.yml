@@ -19,9 +19,8 @@ jobs:
     steps:
     - uses: actions/checkout@v5
     - run: apt -y update
-    - run: apt -y install ca-certificates g++-multilib clang libboost-dev make yasm wget python3 #nasm xz-utils
+    - run: apt -y install ca-certificates g++-multilib clang libboost-dev make wget python3 #yasm nasm xz-utils
     - run: update-ca-certificates
-    - run: yasm --version
     - name: Install xed
       run: |
         # Note: herumi/xed-bin is maintained by the same author and is a trusted source

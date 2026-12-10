@@ -168,3 +168,22 @@ tpause(eax);
 tpause(ebx);
 tpause(r8d);
 tpause(r31d);
+
+vpmldsabflydq(xmm30, xmm29, xmm28, 0x7b);
+vpmldsabflydq(ymm30, ymm29, ymm28, 0x7b);
+vpmldsabflydq(zmm30, zmm29, zmm28, 0x7b);
+
+vpmldsabflydq(xmm30, xmm29, ptr [rbp+r14*8+0x10000000], 0x7b);
+vpmldsabflydq(xmm30, xmm29, ptr [r9], 0x7b);
+vpmldsabflydq(xmm30, xmm29, ptr [rcx+0x7f0], 0x7b);
+vpmldsabflydq(xmm30, xmm29, ptr [rdx-0x800], 0x7b);
+
+vpmldsabflydq(ymm30, ymm29, ptr [rbp+r14*8+0x10000000], 0x7b);
+vpmldsabflydq(ymm30, ymm29, ptr [r9], 0x7b);
+vpmldsabflydq(ymm30, ymm29, ptr [rcx+0xfe0], 0x7b);
+vpmldsabflydq(ymm30, ymm29, ptr [rdx-0x1000], 0x7b);
+
+vpmldsabflydq(zmm30, zmm29, ptr [rbp+r14*8+0x10000000], 0x7b);
+vpmldsabflydq(zmm30, zmm29, ptr [r9], 0x7b);
+vpmldsabflydq(zmm30, zmm29, ptr [rcx+0x1fc0], 0x7b);
+vpmldsabflydq(zmm30, zmm29, ptr [rdx-0x2000], 0x7b);

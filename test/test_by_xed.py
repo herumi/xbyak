@@ -133,7 +133,17 @@ g_replaceChar = str.maketrans(g_replaceCharTbl, ' '*len(g_replaceCharTbl))
 g_sizeTbl = ['byte', 'word', 'dword', 'qword', 'xword', 'yword', 'zword']
 g_xedSizeTbl = ['xmmword', 'ymmword', 'zmmword']
 g_attrTbl = ['T_sae', 'T_rn_sae', 'T_rd_sae', 'T_ru_sae', 'T_rz_sae', 'T_z', 'T_nf', 'T_zu']
-g_attrXedTbl = ['sae', 'rne-sae', 'rd-sae', 'ru-sae', 'rz-sae', 'z']
+# xed <= v2026.08.23 shows 'vaddpd ymm1{rne-sae}, ymm2, ymm3' and
+# xed >= v2026.11.29 shows 'vaddpd ymm1, ymm2, ymm3, {rn-sae}'.
+g_attrXedTbl = {
+  'sae': 'T_sae',
+  'rne-sae': 'T_rn_sae',
+  'rn-sae': 'T_rn_sae',
+  'rd-sae': 'T_rd_sae',
+  'ru-sae': 'T_ru_sae',
+  'rz-sae': 'T_rz_sae',
+  'z': 'T_z',
+}
 
 class Attr:
   def __init__(self, s):
@@ -432,7 +442,7 @@ def parseNmemonic(s):
     elif e in g_attrTbl:
       attrs.append(Attr(e))
     elif e in g_attrXedTbl:
-      attrs.append(Attr(g_attrTbl[g_attrXedTbl.index(e)]))
+      attrs.append(Attr(g_attrXedTbl[e]))
     elif e in g_regTbl:
       args.append(Reg(e))
     # xed special format : xmm8+3
@@ -446,6 +456,10 @@ def parseNmemonic(s):
       args.append(Reg(e[:-2]))
     else:
       args.append(parseMemory(e, broadcast))
+  # bsr0 of bsrinit is implicit. xed <= v2026.08.23 shows 'bsrinit bsr0' and
+  # xed >= v2026.11.29 shows 'bsrinit', so drop it.
+  if name == 'bsrinit':
+    args = []
   # ccmp/ctest always take two operands, so a third argument on the Xbyak side
   # is the dfv (default 0 if omitted). The xed side is handled by '{dfv=...}' above.
   if name.startswith('ccmp') or name.startswith('ctest'):
@@ -572,6 +586,9 @@ def parseNmemonicTest():
     ('mov(rax, ptr [rcx + rdx * 8 ] );', Nmemonic('mov', [rax, Memory(0, rcx, rdx, 8)])),
     ('vcmppd(k1, ymm2, ymm3 |T_sae, 3);', Nmemonic('vcmppd', [k1, ymm2, ymm3, 3], [T_sae])),
     ('vcmppd k1{sae}, ymm2, ymm3, 0x3', Nmemonic('vcmppd', [k1, ymm2, ymm3, 3], [T_sae])),
+    ('vaddpd ymm1, ymm2, ymm3, {rn-sae}', Nmemonic('vaddpd', [ymm1, ymm2, ymm3], [T_rn_sae])),
+    ('vaddsh xmm0{k5}{z}, xmm15, xmm3, {rd-sae}', Nmemonic('vaddsh', [xmm0, xmm15, xmm3], [k5, T_z, T_rd_sae])),
+    ('vcmppd k1, ymm2, ymm3, {sae}, 0x3', Nmemonic('vcmppd', [k1, ymm2, ymm3, 3], [T_sae])),
     ('v4fmaddps zmm1, zmm8+3, xmmword ptr [rdx+0x40]', Nmemonic('v4fmaddps', [zmm1, zmm8, Memory(16, rdx, None, 0, 0x40)])),
     ('vp4dpwssd zmm23{k7}{z}, zmm1+3, xmmword ptr [rax+0x40]', Nmemonic('vp4dpwssd', [zmm23, zmm1, Memory(16, rax, None, 0, 0x40)], [k7, T_z])),
     ('v4fnmaddps(zmm5 | k5, zmm2, ptr [rcx + 0x80]);', Nmemonic('v4fnmaddps', [zmm5, zmm2, Memory(0, rcx, None, 0, 0x80)], [k5])),
@@ -581,6 +598,9 @@ def parseNmemonicTest():
     ('vpshrdd(xmm5|k3|T_z, xmm2, ptr_b [rax + 0x40], 5);', Nmemonic('vpshrdd', [xmm5, xmm2, Memory(0, rax, None, 0, 0x40, 1), 5], [k3, T_z])),
     ('vpshrdd xmm5{k3}{z}, xmm2, dword ptr [rax+0x40]{1to4}, 0x5', Nmemonic('vpshrdd', [xmm5, xmm2, Memory(0, rax, None, 0, 0x40, 4), 5], [k3, T_z])),
     ('vcmpph(k1, xmm15, ptr[rax+64], 1);', Nmemonic('vcmpph', [k1, xmm15, Memory(0, rax, None, 0, 64), 1])),
+    ('bsrinit(bsr0);', Nmemonic('bsrinit', [])),
+    ('bsrinit bsr0', Nmemonic('bsrinit', [])),
+    ('bsrinit', Nmemonic('bsrinit', [])),
   ]
   for (s, expected) in tbl:
     e = parseNmemonic(s)

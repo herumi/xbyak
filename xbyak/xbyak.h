@@ -695,7 +695,7 @@ namespace Xbyak {
 
 enum {
 	DEFAULT_MAX_CODE_SIZE = 4096,
-	VERSION = 0x7460 /* 0xABCD = A.BC(.D) */
+	VERSION = 0x7470 /* 0xABCD = A.BC(.D) */
 };
 
 #ifndef MIE_INTEGER_TYPE_DEFINED
@@ -1397,9 +1397,8 @@ struct Zmm : public Ymm {
 struct Tmm : public Reg {
 	explicit XBYAK_CONSTEXPR Tmm(int idx = 0, Kind kind = Operand::TMM, int bit = 8192) : Reg(idx, kind, bit) { }
 };
-// Singleton register (idx always 0): 1024-bit width is its true size, but every memory-capable
-// mnemonic that uses it sets T_N1 (not T_N_VL), so evex()'s VL==512 disp8N multiplier check is
-// never reached with this width.
+// Singleton register (idx always 0): 1024-bit width is its true size.
+// evex() treats it as VL=512 (LL=2, disp8N=64 for the m512 operand of bsrmov*).
 struct Bsr : public Reg {
 	explicit XBYAK_CONSTEXPR Bsr(int idx = 0) : Reg(idx, Operand::BSR, 1024) { }
 };
@@ -2621,7 +2620,7 @@ private:
 				int low = type & T_NX_MASK;
 				if (low > 0) {
 					disp8N = 1 << (low - 1);
-					if (type & T_N_VL) disp8N *= (VL == 512 ? 4 : VL == 256 ? 2 : 1);
+					if (type & T_N_VL) disp8N *= (VL >= 512 /* bsr */ ? 4 : VL == 256 ? 2 : 1);
 				}
 			}
 		}

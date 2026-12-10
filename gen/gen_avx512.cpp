@@ -1182,10 +1182,11 @@ void putVmovrs()
 void putBsr()
 {
 	// bsr0 is passed through as a real operand: xed64 requires it visible in the disassembly.
-	puts("void bsrinit(const Bsr& b) { vex(b, b, 0, T_F2|T_0F38|T_W1, 0x49); setModRM(3, b.getIdx(), 0); }");
+	// no explicit bsr at ACE 1.16.3.1
+	puts("void bsrinit(const Bsr& b = Bsr()) { vex(b, b, 0, T_F2|T_0F38|T_W1, 0x49); setModRM(3, b.getIdx(), 0); }");
 
-	// T_N1 (no T_N_VL): memory-form disp8N is unscaled, per xed64 decode.
-	puts("void bsrmovf(const Bsr& b, const Zmm& z1, const Operand& op) { opVex(b, &z1, op, T_MUST_EVEX|T_MAP6|T_EW1|T_N1, 0x95); }");
+	// m512 is a full vector: disp8N=64 (default T_N16|T_N_VL), same as xed >= v2026.11.29 (DISP8_FULLMEM).
+	puts("void bsrmovf(const Bsr& b, const Zmm& z1, const Operand& op) { opVex(b, &z1, op, T_MUST_EVEX|T_MAP6|T_EW1, 0x95); }");
 
 	// EVEX.W alone selects load (W1) vs. store (W0); same map/prefix/opcode otherwise.
 	const struct Tbl {
@@ -1197,8 +1198,8 @@ void putBsr()
 	};
 	for (size_t i = 0; i < NUM_OF_ARRAY(tbl); i++) {
 		const Tbl& t = tbl[i];
-		std::string load = type2String(T_MUST_EVEX|T_MAP6|T_EW1|T_N1|t.prefix);
-		std::string store = type2String(T_MUST_EVEX|T_MAP6|T_W0|T_N1|t.prefix);
+		std::string load = type2String(T_MUST_EVEX|T_MAP6|T_EW1|t.prefix);
+		std::string store = type2String(T_MUST_EVEX|T_MAP6|T_W0|t.prefix);
 		printf("void %s(const Bsr& b, const Operand& op) { opVex(b, 0, op, %s, 0x95); }\n", t.name, load.c_str());
 		printf("void %s(const Operand& op, const Bsr& b) { opVex(b, 0, op, %s, 0x95); }\n", t.name, store.c_str());
 	}

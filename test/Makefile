@@ -94,7 +94,6 @@ test_nm: normalize_prefix.exe $(TARGET)
 ifneq ($(ONLY_64BIT),1)
 	CXX=$(CXX) ./test_nm.sh
 	CXX=$(CXX) ./test_nm.sh noexcept
-	CXX=$(CXX) ./test_nm.sh Y
 	CXX=$(CXX) ./test_address.sh
 	./jmp.exe
 	./cvt_test32.exe
@@ -109,7 +108,6 @@ ifeq ($(BIT),64)
 	CXX=$(CXX) ./test_address.sh 64
 ifneq ($(X32),1)
 	CXX=$(CXX) ./test_nm.sh 64
-	CXX=$(CXX) ./test_nm.sh Y64
 endif
 	./jmp64.exe
 	./apx.exe
@@ -121,12 +119,10 @@ endif
 test_avx: normalize_prefix.exe
 ifneq ($(ONLY_64BIT),0)
 	CXX=$(CXX) ./test_avx.sh
-	CXX=$(CXX) ./test_avx.sh Y
 endif
 ifeq ($(BIT),64)
 	CXX=$(CXX) ./test_avx.sh 64
 ifneq ($(X32),1)
-	CXX=$(CXX) ./test_avx.sh Y64
 endif
 endif
 
