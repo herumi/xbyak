@@ -1126,9 +1126,10 @@ private:
 		put("pinsrd", XMM, REG32|MEM, IMM);
 		put("movntdqa", XMM, MEM);
 		put("crc32", REG32, REG8|REG16|REG32|MEM8|MEM16|MEM32);
-		// NASM 3 omits REX.W for (REG64, REG8|MEM8). see not_nasm in misc.cpp
-		put("crc32", REG64, REG64);
 #ifdef XBYAK64
+		// NASM 3 omits REX.W for (REG64, REG8|MEM8). see not_nasm in misc.cpp
+		// REG64 is 0 on 32-bit and VC treats it as a null pointer constant (C2666)
+		put("crc32", REG64, REG64);
 		put("pextrq", REG64|MEM, XMM, IMM);
 		put("pinsrq", XMM, REG64|MEM, IMM);
 #endif
