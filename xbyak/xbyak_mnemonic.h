@@ -2672,7 +2672,7 @@ void vucomxsd(const Xmm& x, const Operand& op) { opAVX_X_XM_IMM(x, op, T_N8|T_F2
 void vucomxsh(const Xmm& x, const Operand& op) { opAVX_X_XM_IMM(x, op, T_N2|T_F3|T_MAP5|T_W0|T_SAE_X|T_MUST_EVEX|T_NO_MASK, 0x2E); }
 void vucomxss(const Xmm& x, const Operand& op) { opAVX_X_XM_IMM(x, op, T_N4|T_F3|T_0F|T_W0|T_SAE_X|T_MUST_EVEX|T_NO_MASK, 0x2E); }
 #ifdef XBYAK64
-void bsrinit(const Bsr& b) { vex(b, b, 0, T_F2|T_0F38|T_W1, 0x49); setModRM(3, b.getIdx(), 0); }
+void bsrinit(const Bsr& b = Bsr()) { vex(b, b, 0, T_F2|T_0F38|T_W1, 0x49); setModRM(3, b.getIdx(), 0); }
 void bsrmovf(const Bsr& b, const Zmm& z1, const Operand& op) { opVex(b, &z1, op, T_MUST_EVEX|T_MAP6|T_EW1, 0x95); }
 void bsrmovh(const Bsr& b, const Operand& op) { opVex(b, 0, op, T_F2|T_MAP6|T_EW1|T_MUST_EVEX, 0x95); }
 void bsrmovh(const Operand& op, const Bsr& b) { opVex(b, 0, op, T_F2|T_MAP6|T_W0|T_MUST_EVEX, 0x95); }

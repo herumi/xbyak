@@ -1,4 +1,5 @@
 bsrinit(bsr0);
+bsrinit();
 
 bsrmovf(bsr0, zmm0, zmm0);
 bsrmovf(bsr0, zmm8, zmm8);

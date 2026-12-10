@@ -1182,7 +1182,8 @@ void putVmovrs()
 void putBsr()
 {
 	// bsr0 is passed through as a real operand: xed64 requires it visible in the disassembly.
-	puts("void bsrinit(const Bsr& b) { vex(b, b, 0, T_F2|T_0F38|T_W1, 0x49); setModRM(3, b.getIdx(), 0); }");
+	// no explicit bsr at ACE 1.16.3.1
+	puts("void bsrinit(const Bsr& b = Bsr()) { vex(b, b, 0, T_F2|T_0F38|T_W1, 0x49); setModRM(3, b.getIdx(), 0); }");
 
 	// m512 is a full vector: disp8N=64 (default T_N16|T_N_VL), same as xed >= v2026.11.29 (DISP8_FULLMEM).
 	puts("void bsrmovf(const Bsr& b, const Zmm& z1, const Operand& op) { opVex(b, &z1, op, T_MUST_EVEX|T_MAP6|T_EW1, 0x95); }");
