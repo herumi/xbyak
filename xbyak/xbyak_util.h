@@ -23,8 +23,8 @@
 
 /**
 	utility class and functions for Xbyak
-	Xbyak::util::Clock ; rdtsc timer
-	Xbyak::util::Cpu ; detect CPU
+	Xbyak::util::Clock: rdtsc timer
+	Xbyak::util::Cpu: detect CPU
 */
 #include "xbyak.h"
 #endif // XBYAK_ONLY_CLASS_CPU
