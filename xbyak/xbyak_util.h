@@ -1388,7 +1388,7 @@ inline uint32_t getGroupAcc(U32Vec& v)
 	if (!GetLogicalProcessorInformationEx(RelationGroup, reinterpret_cast<ProcInfo*>(buf.data()), &len)) {
 		return 0;
 	}
-	const auto& entry = *reinterpret_cast<const ProcInfo*>(buf.data());
+	const ProcInfo& entry = *reinterpret_cast<const ProcInfo*>(buf.data());
 	const GROUP_RELATIONSHIP& gr = entry.Group;
 
 	const uint32_t n = gr.ActiveGroupCount;
@@ -1417,7 +1417,7 @@ static inline uint32_t getCores(std::vector<LogicalCpu>& cpus, bool isHybrid, co
 	uint32_t coreIdx = 0;
 
 	while (p < end) {
-		const auto& entry = *reinterpret_cast<const ProcInfo*>(p);
+		const ProcInfo& entry = *reinterpret_cast<const ProcInfo*>(p);
 		if (entry.Relationship == RelationProcessorCore) {
 			const PROCESSOR_RELATIONSHIP& core = entry.Processor;
 			LogicalCpu cpu;
@@ -1496,7 +1496,7 @@ inline bool initCpuTopology(CpuTopology& cpuTopo)
 	const char *end = p + len;
 
 	while (p < end) {
-		const auto& entry = *reinterpret_cast<const ProcInfo*>(p);
+		const ProcInfo& entry = *reinterpret_cast<const ProcInfo*>(p);
 		if (entry.Relationship == RelationCache) {
 			const CACHE_RELATIONSHIP& cache = entry.Cache;
 			uint32_t type = CACHE_UNKNOWN;
@@ -1514,7 +1514,8 @@ inline bool initCpuTopology(CpuTopology& cpuTopo)
 			if (type != CACHE_UNKNOWN) {
 				CpuMask mask;
 				if (!convertMask(mask, groupAcc, cache)) return false;
-				for (const auto& i : mask) {
+				for (CpuMask::const_iterator it = mask.begin(); it != mask.end(); ++it) {
+					const uint32_t i = *it;
 					if (i >= cpuTopo.logicalCpus_.size()) return false;
 					cpuTopo.logicalCpus_[i].cache[type].size = cache.CacheSize;
 					if (cpuTopo.lineSize_ == 0) cpuTopo.lineSize_ = cache.LineSize;
