@@ -1239,6 +1239,23 @@ void putAVX10_3()
 	}
 }
 
+void putAVX10_3_interleave()
+{
+	const struct Tbl {
+		uint8_t code;
+		const char *name;
+	} tbl[] = {
+		{ 0x60, "vpinterleavelb" },
+		{ 0x61, "vpinterleavelw" },
+		{ 0x68, "vpinterleavehb" },
+		{ 0x69, "vpinterleavehw" },
+	};
+	for (size_t i = 0; i < NUM_OF_ARRAY(tbl); i++) {
+		const Tbl& p = tbl[i];
+		printf("void %s(const Xmm& x1, const Xmm& x2, const Operand& op) { opAVX_X_X_XM(x1, x2, op, T_MUST_EVEX | T_66 | T_MAP6 | T_W0 | T_YMM, 0x%02X); }\n", p.name, p.code);
+	}
+}
+
 int main(int argc, char *[])
 {
 	bool only64bit = argc == 2;
@@ -1268,4 +1285,5 @@ int main(int argc, char *[])
 	putFP16();
 	putAVX10_2();
 	putAVX10_3();
+	putAVX10_3_interleave();
 }

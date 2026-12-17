@@ -88,6 +88,20 @@ CYBOZU_TEST_AUTO(avx10_int4_fp4_bad_operands)
 	} c;
 }
 
+CYBOZU_TEST_AUTO(avx10_vpinterleave_bad_operands)
+{
+	struct Code : Xbyak::CodeGenerator {
+		Code()
+		{
+			CYBOZU_TEST_NO_EXCEPTION(vpinterleavelb(zmm1|k1|T_z, zmm2, ptr[rax]));
+			CYBOZU_TEST_EXCEPTION(vpinterleavehb(xmm1, xmm2, ymm3), std::exception);
+			CYBOZU_TEST_EXCEPTION(vpinterleavelw(ymm1, xmm2, ymm3), std::exception);
+			CYBOZU_TEST_EXCEPTION(vpinterleavehw(zmm1, zmm2, ptr_b[rax]), std::exception); // no broadcast
+			CYBOZU_TEST_EXCEPTION(vpinterleavelb(zmm1, zmm2, zmm3|T_sae), std::exception);
+		}
+	} c;
+}
+
 CYBOZU_TEST_AUTO(vmpsadbw)
 {
 	struct Code : Xbyak::CodeGenerator {
