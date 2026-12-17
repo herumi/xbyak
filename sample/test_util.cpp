@@ -123,6 +123,7 @@ void putCPUinfo(bool onlyCpuidFeature)
 		{ Cpu::tACE_OP_FP16, "ace_op_fp16" },
 		{ Cpu::tACE_OP_FP32, "ace_op_fp32" },
 		{ Cpu::tACE_OP_FP64, "ace_op_fp64" },
+		{ Cpu::tAVX10_BMM, "avx10_bmm" },
 	};
 	for (size_t i = 0; i < NUM_OF_ARRAY(tbl); i++) {
 		if (cpu.has(tbl[i].type)) printf(" %s", tbl[i].str);

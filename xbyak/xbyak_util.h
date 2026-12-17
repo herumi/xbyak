@@ -600,6 +600,7 @@ public:
 	XBYAK_DEFINE_TYPE(104, tACE_OP_FP16);
 	XBYAK_DEFINE_TYPE(105, tACE_OP_FP32);
 	XBYAK_DEFINE_TYPE(106, tACE_OP_FP64);
+	XBYAK_DEFINE_TYPE(107, tAVX10_BMM);
 
 #undef XBYAK_SPLIT_ID
 #undef XBYAK_DEFINE_TYPE
@@ -788,6 +789,7 @@ public:
 			avx10version_ = ebx & mask(7);
 			if (maxNumSubLeaves >= 1) {
 				getCpuidEx(0x24, 1, data);
+				if (ecx & (1U << 1)) type_ |= tAVX10_BMM;
 				if (ecx & (1U << 2)) type_ |= tAVX10_V1_AUX;
 				if (ecx & (1U << 3)) type_ |= tAVX10_V2_AUX;
 				if (ecx & (1U << 7)) type_ |= tAVX10_VPMLDSABFLYDQ;
