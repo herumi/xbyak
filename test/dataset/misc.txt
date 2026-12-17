@@ -187,3 +187,75 @@ vpmldsabflydq(zmm30, zmm29, ptr [rbp+r14*8+0x10000000], 0x7b);
 vpmldsabflydq(zmm30, zmm29, ptr [r9], 0x7b);
 vpmldsabflydq(zmm30, zmm29, ptr [rcx+0x1fc0], 0x7b);
 vpmldsabflydq(zmm30, zmm29, ptr [rdx-0x2000], 0x7b);
+
+vpinterleavehb(xm0|k4, xm8, xm16);
+vpinterleavehb(xm8|k5, xm16, xm24);
+vpinterleavehb(xm16|k6, xm24, xm0);
+vpinterleavehb(xm24|k7|T_z, xm0, xm8);
+vpinterleavehb(xm0|k1, xm1, xword[rax+rcx*1]);
+
+vpinterleavehb(ym0|k4, ym8, ym16);
+vpinterleavehb(ym8|k5, ym16, ym24);
+vpinterleavehb(ym16|k6, ym24, ym0);
+vpinterleavehb(ym24|k7|T_z, ym0, ym8);
+vpinterleavehb(ym0|k1, ym1, yword[rax+rcx*1]);
+
+vpinterleavehb(zm0|k4, zm8, zm16);
+vpinterleavehb(zm8|k5, zm16, zm24);
+vpinterleavehb(zm16|k6, zm24, zm0);
+vpinterleavehb(zm24|k7|T_z, zm0, zm8);
+vpinterleavehb(zm0|k1, zm1, zword[rax+rcx*1]);
+
+vpinterleavehw(xm0|k4, xm8, xm16);
+vpinterleavehw(xm8|k5, xm16, xm24);
+vpinterleavehw(xm16|k6, xm24, xm0);
+vpinterleavehw(xm24|k7|T_z, xm0, xm8);
+vpinterleavehw(xm0|k1, xm1, xword[rax+rcx*1]);
+
+vpinterleavehw(ym0|k4, ym8, ym16);
+vpinterleavehw(ym8|k5, ym16, ym24);
+vpinterleavehw(ym16|k6, ym24, ym0);
+vpinterleavehw(ym24|k7|T_z, ym0, ym8);
+vpinterleavehw(ym0|k1, ym1, yword[rax+rcx*1]);
+
+vpinterleavehw(zm0|k4, zm8, zm16);
+vpinterleavehw(zm8|k5, zm16, zm24);
+vpinterleavehw(zm16|k6, zm24, zm0);
+vpinterleavehw(zm24|k7|T_z, zm0, zm8);
+vpinterleavehw(zm0|k1, zm1, zword[rax+rcx*1]);
+
+vpinterleavelb(xm0|k4, xm8, xm16);
+vpinterleavelb(xm8|k5, xm16, xm24);
+vpinterleavelb(xm16|k6, xm24, xm0);
+vpinterleavelb(xm24|k7|T_z, xm0, xm8);
+vpinterleavelb(xm0|k1, xm1, xword[rax+rcx*1]);
+
+vpinterleavelb(ym0|k4, ym8, ym16);
+vpinterleavelb(ym8|k5, ym16, ym24);
+vpinterleavelb(ym16|k6, ym24, ym0);
+vpinterleavelb(ym24|k7|T_z, ym0, ym8);
+vpinterleavelb(ym0|k1, ym1, yword[rax+rcx*1]);
+
+vpinterleavelb(zm0|k4, zm8, zm16);
+vpinterleavelb(zm8|k5, zm16, zm24);
+vpinterleavelb(zm16|k6, zm24, zm0);
+vpinterleavelb(zm24|k7|T_z, zm0, zm8);
+vpinterleavelb(zm0|k1, zm1, zword[rax+rcx*1]);
+
+vpinterleavelw(xm0|k4, xm8, xm16);
+vpinterleavelw(xm8|k5, xm16, xm24);
+vpinterleavelw(xm16|k6, xm24, xm0);
+vpinterleavelw(xm24|k7|T_z, xm0, xm8);
+vpinterleavelw(xm0|k1, xm1, xword[rax+rcx*1]);
+
+vpinterleavelw(ym0|k4, ym8, ym16);
+vpinterleavelw(ym8|k5, ym16, ym24);
+vpinterleavelw(ym16|k6, ym24, ym0);
+vpinterleavelw(ym24|k7|T_z, ym0, ym8);
+vpinterleavelw(ym0|k1, ym1, yword[rax+rcx*1]);
+
+vpinterleavelw(zm0|k4, zm8, zm16);
+vpinterleavelw(zm8|k5, zm16, zm24);
+vpinterleavelw(zm16|k6, zm24, zm0);
+vpinterleavelw(zm24|k7|T_z, zm0, zm8);
+vpinterleavelw(zm0|k1, zm1, zword[rax+rcx*1]);
