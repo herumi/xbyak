@@ -465,6 +465,12 @@ void putX_X_XM_IMM()
 		{ 0x74, "vcvt2ph2bf8s", T_MUST_EVEX | T_F2 | T_MAP5 | T_W0 | T_YMM | T_B16 | T_N16 | T_N_VL, false },
 		{ 0x18, "vcvt2ph2hf8", T_MUST_EVEX | T_F2 | T_MAP5 | T_W0 | T_YMM | T_B16 | T_N16 | T_N_VL, false },
 		{ 0x1B, "vcvt2ph2hf8s", T_MUST_EVEX | T_F2 | T_MAP5 | T_W0 | T_YMM | T_B16 | T_N16 | T_N_VL, false },
+		{ 0x74, "vcvt2bf162bf8", T_MUST_EVEX | T_F2 | T_0F38 | T_EW1 | T_YMM | T_B16 | T_N16 | T_N_VL, false },
+		{ 0x74, "vcvt2bf162bf8s", T_MUST_EVEX | T_F2 | T_MAP5 | T_EW1 | T_YMM | T_B16 | T_N16 | T_N_VL, false },
+		{ 0x18, "vcvt2bf162hf8", T_MUST_EVEX | T_F2 | T_MAP5 | T_EW1 | T_YMM | T_B16 | T_N16 | T_N_VL, false },
+		{ 0x1B, "vcvt2bf162hf8s", T_MUST_EVEX | T_F2 | T_MAP5 | T_EW1 | T_YMM | T_B16 | T_N16 | T_N_VL, false },
+		{ 0x16, "vcvt2bf162uf8", T_MUST_EVEX | T_F2 | T_MAP5 | T_EW1 | T_YMM | T_B16 | T_N16 | T_N_VL, false },
+		{ 0x17, "vcvt2bf162uf8s", T_MUST_EVEX | T_F2 | T_MAP5 | T_EW1 | T_YMM | T_B16 | T_N16 | T_N_VL, false },
 
 		{ 0x52, "vdpphps", T_MUST_EVEX | T_0F38 | T_W0 | T_YMM | T_B32, false },
 		{ 0x52, "vminmaxbf16", T_MUST_EVEX | T_F2 | T_0F3A | T_W0 | T_YMM | T_B16, true },
@@ -1105,6 +1111,10 @@ void putAVX10_2()
 		{ 0x74, "vcvtbiasph2bf8s", T_MUST_EVEX | T_MAP5 | T_W0 |T_YMM | T_B16 },
 		{ 0x18, "vcvtbiasph2hf8", T_MUST_EVEX | T_MAP5 | T_W0 | T_YMM | T_B16 },
 		{ 0x1B, "vcvtbiasph2hf8s", T_MUST_EVEX | T_MAP5 | T_W0 | T_YMM | T_B16 },
+		{ 0x74, "vcvtbiasbf162bf8", T_MUST_EVEX | T_0F38 | T_EW1 | T_YMM | T_B16 },
+		{ 0x74, "vcvtbiasbf162bf8s", T_MUST_EVEX | T_MAP5 | T_EW1 | T_YMM | T_B16 },
+		{ 0x18, "vcvtbiasbf162hf8", T_MUST_EVEX | T_MAP5 | T_EW1 | T_YMM | T_B16 },
+		{ 0x1B, "vcvtbiasbf162hf8s", T_MUST_EVEX | T_MAP5 | T_EW1 | T_YMM | T_B16 },
 	};
 	for (size_t i = 0; i < NUM_OF_ARRAY(tbl1); i++) {
 		const Tbl *p = &tbl1[i];
@@ -1112,12 +1122,20 @@ void putAVX10_2()
 		printf("void %s(const Xmm& x1, const Xmm& x2, const Operand& op) { opCvtBias(x1, x2, op, %s, 0x%02X); }\n" , p->name, s.c_str(), p->code);
 	}
 	puts("void vcvthf82ph(const Xmm& x, const Operand& op) { opCvt_xx_xy_yz(x, op, T_MUST_EVEX|T_F2|T_MAP5|T_W0|T_YMM|T_N8|T_N_VL, 0x1E); }");
+	puts("void vcvtbf82bf16(const Xmm& x, const Operand& op) { opCvt_xx_xy_yz(x, op, T_MUST_EVEX|T_F2|T_MAP5|T_EW1|T_YMM|T_N8|T_N_VL, 0x1F); }");
+	puts("void vcvthf82bf16(const Xmm& x, const Operand& op) { opCvt_xx_xy_yz(x, op, T_MUST_EVEX|T_F2|T_MAP5|T_W0|T_YMM|T_N8|T_N_VL, 0x1F); }");
 
 	const Tbl tbl2[] = {
 		{ 0x74, "vcvtph2bf8", T_MUST_EVEX | T_F3 | T_0F38 | T_W0 | T_YMM | T_B16 },
 		{ 0x74, "vcvtph2bf8s", T_MUST_EVEX | T_F3 |T_MAP5 | T_W0 | T_YMM | T_B16 },
 		{ 0x18, "vcvtph2hf8", T_MUST_EVEX | T_F3 |T_MAP5 | T_W0 | T_YMM | T_B16 },
 		{ 0x1B, "vcvtph2hf8s", T_MUST_EVEX | T_F3 |T_MAP5 | T_W0 | T_YMM | T_B16 },
+		{ 0x74, "vcvtbf162bf8", T_MUST_EVEX | T_F3 | T_0F38 | T_EW1 | T_YMM | T_B16 },
+		{ 0x74, "vcvtbf162bf8s", T_MUST_EVEX | T_F3 | T_MAP5 | T_EW1 | T_YMM | T_B16 },
+		{ 0x18, "vcvtbf162hf8", T_MUST_EVEX | T_F3 | T_MAP5 | T_EW1 | T_YMM | T_B16 },
+		{ 0x1B, "vcvtbf162hf8s", T_MUST_EVEX | T_F3 | T_MAP5 | T_EW1 | T_YMM | T_B16 },
+		{ 0x16, "vcvtbf162uf8", T_MUST_EVEX | T_F3 | T_MAP5 | T_EW1 | T_YMM | T_B16 },
+		{ 0x17, "vcvtbf162uf8s", T_MUST_EVEX | T_F3 | T_MAP5 | T_EW1 | T_YMM | T_B16 },
 	};
 	for (size_t i = 0; i < NUM_OF_ARRAY(tbl2); i++) {
 		const Tbl *p = &tbl2[i];
