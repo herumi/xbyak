@@ -102,6 +102,27 @@ CYBOZU_TEST_AUTO(avx10_vpinterleave_bad_operands)
 	} c;
 }
 
+CYBOZU_TEST_AUTO(avx10_bmm_bad_operands)
+{
+	struct Code : Xbyak::CodeGenerator {
+		Code()
+		{
+			CYBOZU_TEST_NO_EXCEPTION(vbmacxor16x16x16(zmm1, zmm2, ptr[rax]));
+			CYBOZU_TEST_EXCEPTION(vbmacxor16x16x16(ymm1, ymm2, zmm3), std::exception);
+			CYBOZU_TEST_EXCEPTION(vbmacor16x16x16(zmm1, zmm2, ymm3), std::exception);
+			// no write-masking, no broadcast
+			CYBOZU_TEST_EXCEPTION(vbmacxor16x16x16(ymm1|k1, ymm2, ymm3), std::exception);
+			CYBOZU_TEST_EXCEPTION(vbmacor16x16x16(zmm1|k1|T_z, zmm2, zmm3), std::exception);
+			CYBOZU_TEST_EXCEPTION(vbmacor16x16x16(zmm1, zmm2, ptr_b[rax]), std::exception);
+			// vbitrev takes a mask but no broadcast or SAE
+			CYBOZU_TEST_NO_EXCEPTION(vbitrev(zmm1|k1|T_z, zmm2));
+			CYBOZU_TEST_EXCEPTION(vbitrev(xmm1, ymm2), std::exception);
+			CYBOZU_TEST_EXCEPTION(vbitrev(zmm1, ptr_b[rax]), std::exception);
+			CYBOZU_TEST_EXCEPTION(vbitrev(zmm1, zmm2|T_sae), std::exception);
+		}
+	} c;
+}
+
 CYBOZU_TEST_AUTO(vmpsadbw)
 {
 	struct Code : Xbyak::CodeGenerator {

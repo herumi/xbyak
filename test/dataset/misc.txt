@@ -259,3 +259,45 @@ vpinterleavelw(zm8|k5, zm16, zm24);
 vpinterleavelw(zm16|k6, zm24, zm0);
 vpinterleavelw(zm24|k7|T_z, zm0, zm8);
 vpinterleavelw(zm0|k1, zm1, zword[rax+rcx*1]);
+
+vbmacxor16x16x16(ym0, ym8, ym16);
+vbmacxor16x16x16(ym8, ym16, ym24);
+vbmacxor16x16x16(ym16, ym24, ym0);
+vbmacxor16x16x16(ym24, ym0, ym8);
+vbmacxor16x16x16(ym0, ym1, yword[rax+rcx*1]);
+
+vbmacxor16x16x16(zm0, zm8, zm16);
+vbmacxor16x16x16(zm8, zm16, zm24);
+vbmacxor16x16x16(zm16, zm24, zm0);
+vbmacxor16x16x16(zm24, zm0, zm8);
+vbmacxor16x16x16(zm0, zm1, zword[rax+rcx*1]);
+
+vbmacor16x16x16(ym0, ym8, ym16);
+vbmacor16x16x16(ym8, ym16, ym24);
+vbmacor16x16x16(ym16, ym24, ym0);
+vbmacor16x16x16(ym24, ym0, ym8);
+vbmacor16x16x16(ym0, ym1, yword[rax+rcx*1]);
+
+vbmacor16x16x16(zm0, zm8, zm16);
+vbmacor16x16x16(zm8, zm16, zm24);
+vbmacor16x16x16(zm16, zm24, zm0);
+vbmacor16x16x16(zm24, zm0, zm8);
+vbmacor16x16x16(zm0, zm1, zword[rax+rcx*1]);
+
+vbitrev(xm0|k4, xm8);
+vbitrev(xm8|k5, xm16);
+vbitrev(xm16|k6, xm24);
+vbitrev(xm24|k7|T_z, xm0);
+vbitrev(xm0|k1, xword[rax+rcx*1]);
+
+vbitrev(ym0|k4, ym8);
+vbitrev(ym8|k5, ym16);
+vbitrev(ym16|k6, ym24);
+vbitrev(ym24|k7|T_z, ym0);
+vbitrev(ym0|k1, yword[rax+rcx*1]);
+
+vbitrev(zm0|k4, zm8);
+vbitrev(zm8|k5, zm16);
+vbitrev(zm16|k6, zm24);
+vbitrev(zm24|k7|T_z, zm0);
+vbitrev(zm0|k1, zword[rax+rcx*1]);
