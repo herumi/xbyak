@@ -58,6 +58,36 @@ CYBOZU_TEST_AUTO(avx10_cvt_bf16_bad_operands)
 	} c;
 }
 
+CYBOZU_TEST_AUTO(avx10_int4_fp4_bad_operands)
+{
+	struct Code : Xbyak::CodeGenerator {
+		Code()
+		{
+			// single source: (xmm, xmm|ymm|zmm)
+			CYBOZU_TEST_NO_EXCEPTION(vcvtph2bf4s(xmm1, zmm2));
+			CYBOZU_TEST_EXCEPTION(vcvtph2sns(ymm1, ymm2), std::exception);
+			CYBOZU_TEST_EXCEPTION(vcvtbf162uns(zmm1, zmm2), std::exception);
+			// two source: (xmm, xmm, xmm), (xmm, ymm, ymm), (ymm, zmm, zmm)
+			CYBOZU_TEST_NO_EXCEPTION(vcvt2ph2bf4s(ymm1, zmm2, zmm3));
+			CYBOZU_TEST_EXCEPTION(vcvt2ph2uns(xmm1, xmm2, ymm3), std::exception);
+			CYBOZU_TEST_EXCEPTION(vcvt2bf162sns(zmm1, zmm2, zmm3), std::exception);
+			// biased: (xmm, xmm, xmm), (xmm, ymm, ymm), (xmm, zmm, zmm)
+			CYBOZU_TEST_NO_EXCEPTION(vcvtbiasph2bf4s(xmm1, zmm2, zmm3));
+			CYBOZU_TEST_EXCEPTION(vcvtbiasbf162bf4s(ymm1, ymm2, ymm3), std::exception);
+			CYBOZU_TEST_EXCEPTION(vcvtbiasph2bf4s(xmm1, xmm2, ymm3), std::exception);
+			// write-masking is not supported
+			CYBOZU_TEST_EXCEPTION(vcvtph2bf4s(xmm1|k1, xmm2), std::exception);
+			CYBOZU_TEST_EXCEPTION(vcvtbf162sns(xmm1|k1|T_z, ymm2), std::exception);
+			CYBOZU_TEST_EXCEPTION(vcvt2ph2uns(xmm1|k1, xmm2, xmm3), std::exception);
+			CYBOZU_TEST_EXCEPTION(vcvt2bf162bf4s(ymm1|k1, zmm2, zmm3), std::exception);
+			CYBOZU_TEST_EXCEPTION(vcvtbiasph2bf4s(xmm1|k1, xmm2, xmm3), std::exception);
+			// no embedded rounding or SAE
+			CYBOZU_TEST_EXCEPTION(vcvtph2uns(xmm1, zmm2|T_rn_sae), std::exception);
+			CYBOZU_TEST_EXCEPTION(vcvt2ph2sns(ymm1, zmm2, zmm3|T_sae), std::exception);
+		}
+	} c;
+}
+
 CYBOZU_TEST_AUTO(vmpsadbw)
 {
 	struct Code : Xbyak::CodeGenerator {

@@ -1196,6 +1196,49 @@ void putVmovrs()
 	}
 }
 
+void putAVX10_3()
+{
+	// AVX10_INT4_FP4 : no opmask
+	const struct Tbl {
+		uint8_t code;
+		const char *name;
+		uint64_t type;
+		int mode; // 0 : (x, x/y/z), 1 : (x, x, x), (x, y, y), (y, z, z), 2 : (x, x, x), (x, y, y), (x, z, z)
+	} tbl[] = {
+		{ 0x76, "vcvtph2bf4s", T_MUST_EVEX | T_NO_MASK | T_F3 | T_MAP5 | T_W0 | T_YMM | T_B16, 0 },
+		{ 0x77, "vcvtph2sns", T_MUST_EVEX | T_NO_MASK | T_F3 | T_MAP5 | T_W0 | T_YMM | T_B16, 0 },
+		{ 0x75, "vcvtph2uns", T_MUST_EVEX | T_NO_MASK | T_F3 | T_MAP5 | T_W0 | T_YMM | T_B16, 0 },
+		{ 0x76, "vcvtbf162bf4s", T_MUST_EVEX | T_NO_MASK | T_F3 | T_MAP5 | T_EW1 | T_YMM | T_B16, 0 },
+		{ 0x77, "vcvtbf162sns", T_MUST_EVEX | T_NO_MASK | T_F3 | T_MAP5 | T_EW1 | T_YMM | T_B16, 0 },
+		{ 0x75, "vcvtbf162uns", T_MUST_EVEX | T_NO_MASK | T_F3 | T_MAP5 | T_EW1 | T_YMM | T_B16, 0 },
+
+		{ 0x76, "vcvt2ph2bf4s", T_MUST_EVEX | T_NO_MASK | T_F2 | T_MAP5 | T_W0 | T_YMM | T_B16, 1 },
+		{ 0x77, "vcvt2ph2sns", T_MUST_EVEX | T_NO_MASK | T_F2 | T_MAP5 | T_W0 | T_YMM | T_B16, 1 },
+		{ 0x75, "vcvt2ph2uns", T_MUST_EVEX | T_NO_MASK | T_F2 | T_MAP5 | T_W0 | T_YMM | T_B16, 1 },
+		{ 0x76, "vcvt2bf162bf4s", T_MUST_EVEX | T_NO_MASK | T_F2 | T_MAP5 | T_EW1 | T_YMM | T_B16, 1 },
+		{ 0x77, "vcvt2bf162sns", T_MUST_EVEX | T_NO_MASK | T_F2 | T_MAP5 | T_EW1 | T_YMM | T_B16, 1 },
+		{ 0x75, "vcvt2bf162uns", T_MUST_EVEX | T_NO_MASK | T_F2 | T_MAP5 | T_EW1 | T_YMM | T_B16, 1 },
+
+		{ 0x76, "vcvtbiasph2bf4s", T_MUST_EVEX | T_NO_MASK | T_MAP5 | T_W0 | T_YMM | T_B16, 2 },
+		{ 0x76, "vcvtbiasbf162bf4s", T_MUST_EVEX | T_NO_MASK | T_MAP5 | T_EW1 | T_YMM | T_B16, 2 },
+	};
+	for (size_t i = 0; i < NUM_OF_ARRAY(tbl); i++) {
+		const Tbl& p = tbl[i];
+		std::string s = type2String(p.type);
+		switch (p.mode) {
+		case 0:
+			printf("void %s(const Xmm& x, const Operand& op) { opCvt_xx_yx_zx(x, op, %s, 0x%02X); }\n", p.name, s.c_str(), p.code);
+			break;
+		case 1:
+			printf("void %s(const Xmm& x1, const Xmm& x2, const Operand& op) { opCvtBias(x1, x2, op, %s, 0x%02X); }\n", p.name, s.c_str(), p.code);
+			break;
+		default:
+			printf("void %s(const Xmm& x1, const Xmm& x2, const Operand& op) { opCvtBias(x1, x2, op, %s, 0x%02X, true); }\n", p.name, s.c_str(), p.code);
+			break;
+		}
+	}
+}
+
 int main(int argc, char *[])
 {
 	bool only64bit = argc == 2;
@@ -1224,4 +1267,5 @@ int main(int argc, char *[])
 	putScatter();
 	putFP16();
 	putAVX10_2();
+	putAVX10_3();
 }

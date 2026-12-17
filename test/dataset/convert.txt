@@ -644,3 +644,297 @@ vcvtbiasbf162hf8s(ym16|k6, zm24, zm0);
 vcvtbiasbf162hf8s(ym24|k7|T_z, zm0, zm8);
 vcvtbiasbf162hf8s(ym0|k1, zm1, zword[rax+rcx*1]);
 vcvtbiasbf162hf8s(ym0|k1, zm1, zword_b[rax+rcx*1]);
+
+vcvtbf162bf4s(xm0, xm8);
+vcvtbf162bf4s(xm8, xm16);
+vcvtbf162bf4s(xm16, xm24);
+vcvtbf162bf4s(xm24, xm0);
+vcvtbf162bf4s(xm0, xword[rax+rcx*1]);
+vcvtbf162bf4s(xm0, xword_b[rax+rcx*1]);
+
+vcvtbf162bf4s(xm0, ym8);
+vcvtbf162bf4s(xm8, ym16);
+vcvtbf162bf4s(xm16, ym24);
+vcvtbf162bf4s(xm24, ym0);
+vcvtbf162bf4s(xm0, yword[rax+rcx*1]);
+vcvtbf162bf4s(xm0, yword_b[rax+rcx*1]);
+
+vcvtbf162bf4s(xm0, zm8);
+vcvtbf162bf4s(xm8, zm16);
+vcvtbf162bf4s(xm16, zm24);
+vcvtbf162bf4s(xm24, zm0);
+vcvtbf162bf4s(xm0, zword[rax+rcx*1]);
+vcvtbf162bf4s(xm0, zword_b[rax+rcx*1]);
+
+vcvtbf162sns(xm0, xm8);
+vcvtbf162sns(xm8, xm16);
+vcvtbf162sns(xm16, xm24);
+vcvtbf162sns(xm24, xm0);
+vcvtbf162sns(xm0, xword[rax+rcx*1]);
+vcvtbf162sns(xm0, xword_b[rax+rcx*1]);
+
+vcvtbf162sns(xm0, ym8);
+vcvtbf162sns(xm8, ym16);
+vcvtbf162sns(xm16, ym24);
+vcvtbf162sns(xm24, ym0);
+vcvtbf162sns(xm0, yword[rax+rcx*1]);
+vcvtbf162sns(xm0, yword_b[rax+rcx*1]);
+
+vcvtbf162sns(xm0, zm8);
+vcvtbf162sns(xm8, zm16);
+vcvtbf162sns(xm16, zm24);
+vcvtbf162sns(xm24, zm0);
+vcvtbf162sns(xm0, zword[rax+rcx*1]);
+vcvtbf162sns(xm0, zword_b[rax+rcx*1]);
+
+vcvtbf162uns(xm0, xm8);
+vcvtbf162uns(xm8, xm16);
+vcvtbf162uns(xm16, xm24);
+vcvtbf162uns(xm24, xm0);
+vcvtbf162uns(xm0, xword[rax+rcx*1]);
+vcvtbf162uns(xm0, xword_b[rax+rcx*1]);
+
+vcvtbf162uns(xm0, ym8);
+vcvtbf162uns(xm8, ym16);
+vcvtbf162uns(xm16, ym24);
+vcvtbf162uns(xm24, ym0);
+vcvtbf162uns(xm0, yword[rax+rcx*1]);
+vcvtbf162uns(xm0, yword_b[rax+rcx*1]);
+
+vcvtbf162uns(xm0, zm8);
+vcvtbf162uns(xm8, zm16);
+vcvtbf162uns(xm16, zm24);
+vcvtbf162uns(xm24, zm0);
+vcvtbf162uns(xm0, zword[rax+rcx*1]);
+vcvtbf162uns(xm0, zword_b[rax+rcx*1]);
+
+vcvtph2bf4s(xm0, xm8);
+vcvtph2bf4s(xm8, xm16);
+vcvtph2bf4s(xm16, xm24);
+vcvtph2bf4s(xm24, xm0);
+vcvtph2bf4s(xm0, xword[rax+rcx*1]);
+vcvtph2bf4s(xm0, xword_b[rax+rcx*1]);
+
+vcvtph2bf4s(xm0, ym8);
+vcvtph2bf4s(xm8, ym16);
+vcvtph2bf4s(xm16, ym24);
+vcvtph2bf4s(xm24, ym0);
+vcvtph2bf4s(xm0, yword[rax+rcx*1]);
+vcvtph2bf4s(xm0, yword_b[rax+rcx*1]);
+
+vcvtph2bf4s(xm0, zm8);
+vcvtph2bf4s(xm8, zm16);
+vcvtph2bf4s(xm16, zm24);
+vcvtph2bf4s(xm24, zm0);
+vcvtph2bf4s(xm0, zword[rax+rcx*1]);
+vcvtph2bf4s(xm0, zword_b[rax+rcx*1]);
+
+vcvtph2sns(xm0, xm8);
+vcvtph2sns(xm8, xm16);
+vcvtph2sns(xm16, xm24);
+vcvtph2sns(xm24, xm0);
+vcvtph2sns(xm0, xword[rax+rcx*1]);
+vcvtph2sns(xm0, xword_b[rax+rcx*1]);
+
+vcvtph2sns(xm0, ym8);
+vcvtph2sns(xm8, ym16);
+vcvtph2sns(xm16, ym24);
+vcvtph2sns(xm24, ym0);
+vcvtph2sns(xm0, yword[rax+rcx*1]);
+vcvtph2sns(xm0, yword_b[rax+rcx*1]);
+
+vcvtph2sns(xm0, zm8);
+vcvtph2sns(xm8, zm16);
+vcvtph2sns(xm16, zm24);
+vcvtph2sns(xm24, zm0);
+vcvtph2sns(xm0, zword[rax+rcx*1]);
+vcvtph2sns(xm0, zword_b[rax+rcx*1]);
+
+vcvtph2uns(xm0, xm8);
+vcvtph2uns(xm8, xm16);
+vcvtph2uns(xm16, xm24);
+vcvtph2uns(xm24, xm0);
+vcvtph2uns(xm0, xword[rax+rcx*1]);
+vcvtph2uns(xm0, xword_b[rax+rcx*1]);
+
+vcvtph2uns(xm0, ym8);
+vcvtph2uns(xm8, ym16);
+vcvtph2uns(xm16, ym24);
+vcvtph2uns(xm24, ym0);
+vcvtph2uns(xm0, yword[rax+rcx*1]);
+vcvtph2uns(xm0, yword_b[rax+rcx*1]);
+
+vcvtph2uns(xm0, zm8);
+vcvtph2uns(xm8, zm16);
+vcvtph2uns(xm16, zm24);
+vcvtph2uns(xm24, zm0);
+vcvtph2uns(xm0, zword[rax+rcx*1]);
+vcvtph2uns(xm0, zword_b[rax+rcx*1]);
+
+vcvt2bf162bf4s(xm0, xm8, xm16);
+vcvt2bf162bf4s(xm8, xm16, xm24);
+vcvt2bf162bf4s(xm16, xm24, xm0);
+vcvt2bf162bf4s(xm24, xm0, xm8);
+vcvt2bf162bf4s(xm0, xm1, xword[rax+rcx*1]);
+vcvt2bf162bf4s(xm0, xm1, xword_b[rax+rcx*1]);
+
+vcvt2bf162bf4s(xm0, ym8, ym16);
+vcvt2bf162bf4s(xm8, ym16, ym24);
+vcvt2bf162bf4s(xm16, ym24, ym0);
+vcvt2bf162bf4s(xm24, ym0, ym8);
+vcvt2bf162bf4s(xm0, ym1, yword[rax+rcx*1]);
+vcvt2bf162bf4s(xm0, ym1, yword_b[rax+rcx*1]);
+
+vcvt2bf162bf4s(ym0, zm8, zm16);
+vcvt2bf162bf4s(ym8, zm16, zm24);
+vcvt2bf162bf4s(ym16, zm24, zm0);
+vcvt2bf162bf4s(ym24, zm0, zm8);
+vcvt2bf162bf4s(ym0, zm1, zword[rax+rcx*1]);
+vcvt2bf162bf4s(ym0, zm1, zword_b[rax+rcx*1]);
+
+vcvt2bf162sns(xm0, xm8, xm16);
+vcvt2bf162sns(xm8, xm16, xm24);
+vcvt2bf162sns(xm16, xm24, xm0);
+vcvt2bf162sns(xm24, xm0, xm8);
+vcvt2bf162sns(xm0, xm1, xword[rax+rcx*1]);
+vcvt2bf162sns(xm0, xm1, xword_b[rax+rcx*1]);
+
+vcvt2bf162sns(xm0, ym8, ym16);
+vcvt2bf162sns(xm8, ym16, ym24);
+vcvt2bf162sns(xm16, ym24, ym0);
+vcvt2bf162sns(xm24, ym0, ym8);
+vcvt2bf162sns(xm0, ym1, yword[rax+rcx*1]);
+vcvt2bf162sns(xm0, ym1, yword_b[rax+rcx*1]);
+
+vcvt2bf162sns(ym0, zm8, zm16);
+vcvt2bf162sns(ym8, zm16, zm24);
+vcvt2bf162sns(ym16, zm24, zm0);
+vcvt2bf162sns(ym24, zm0, zm8);
+vcvt2bf162sns(ym0, zm1, zword[rax+rcx*1]);
+vcvt2bf162sns(ym0, zm1, zword_b[rax+rcx*1]);
+
+vcvt2bf162uns(xm0, xm8, xm16);
+vcvt2bf162uns(xm8, xm16, xm24);
+vcvt2bf162uns(xm16, xm24, xm0);
+vcvt2bf162uns(xm24, xm0, xm8);
+vcvt2bf162uns(xm0, xm1, xword[rax+rcx*1]);
+vcvt2bf162uns(xm0, xm1, xword_b[rax+rcx*1]);
+
+vcvt2bf162uns(xm0, ym8, ym16);
+vcvt2bf162uns(xm8, ym16, ym24);
+vcvt2bf162uns(xm16, ym24, ym0);
+vcvt2bf162uns(xm24, ym0, ym8);
+vcvt2bf162uns(xm0, ym1, yword[rax+rcx*1]);
+vcvt2bf162uns(xm0, ym1, yword_b[rax+rcx*1]);
+
+vcvt2bf162uns(ym0, zm8, zm16);
+vcvt2bf162uns(ym8, zm16, zm24);
+vcvt2bf162uns(ym16, zm24, zm0);
+vcvt2bf162uns(ym24, zm0, zm8);
+vcvt2bf162uns(ym0, zm1, zword[rax+rcx*1]);
+vcvt2bf162uns(ym0, zm1, zword_b[rax+rcx*1]);
+
+vcvt2ph2bf4s(xm0, xm8, xm16);
+vcvt2ph2bf4s(xm8, xm16, xm24);
+vcvt2ph2bf4s(xm16, xm24, xm0);
+vcvt2ph2bf4s(xm24, xm0, xm8);
+vcvt2ph2bf4s(xm0, xm1, xword[rax+rcx*1]);
+vcvt2ph2bf4s(xm0, xm1, xword_b[rax+rcx*1]);
+
+vcvt2ph2bf4s(xm0, ym8, ym16);
+vcvt2ph2bf4s(xm8, ym16, ym24);
+vcvt2ph2bf4s(xm16, ym24, ym0);
+vcvt2ph2bf4s(xm24, ym0, ym8);
+vcvt2ph2bf4s(xm0, ym1, yword[rax+rcx*1]);
+vcvt2ph2bf4s(xm0, ym1, yword_b[rax+rcx*1]);
+
+vcvt2ph2bf4s(ym0, zm8, zm16);
+vcvt2ph2bf4s(ym8, zm16, zm24);
+vcvt2ph2bf4s(ym16, zm24, zm0);
+vcvt2ph2bf4s(ym24, zm0, zm8);
+vcvt2ph2bf4s(ym0, zm1, zword[rax+rcx*1]);
+vcvt2ph2bf4s(ym0, zm1, zword_b[rax+rcx*1]);
+
+vcvt2ph2sns(xm0, xm8, xm16);
+vcvt2ph2sns(xm8, xm16, xm24);
+vcvt2ph2sns(xm16, xm24, xm0);
+vcvt2ph2sns(xm24, xm0, xm8);
+vcvt2ph2sns(xm0, xm1, xword[rax+rcx*1]);
+vcvt2ph2sns(xm0, xm1, xword_b[rax+rcx*1]);
+
+vcvt2ph2sns(xm0, ym8, ym16);
+vcvt2ph2sns(xm8, ym16, ym24);
+vcvt2ph2sns(xm16, ym24, ym0);
+vcvt2ph2sns(xm24, ym0, ym8);
+vcvt2ph2sns(xm0, ym1, yword[rax+rcx*1]);
+vcvt2ph2sns(xm0, ym1, yword_b[rax+rcx*1]);
+
+vcvt2ph2sns(ym0, zm8, zm16);
+vcvt2ph2sns(ym8, zm16, zm24);
+vcvt2ph2sns(ym16, zm24, zm0);
+vcvt2ph2sns(ym24, zm0, zm8);
+vcvt2ph2sns(ym0, zm1, zword[rax+rcx*1]);
+vcvt2ph2sns(ym0, zm1, zword_b[rax+rcx*1]);
+
+vcvt2ph2uns(xm0, xm8, xm16);
+vcvt2ph2uns(xm8, xm16, xm24);
+vcvt2ph2uns(xm16, xm24, xm0);
+vcvt2ph2uns(xm24, xm0, xm8);
+vcvt2ph2uns(xm0, xm1, xword[rax+rcx*1]);
+vcvt2ph2uns(xm0, xm1, xword_b[rax+rcx*1]);
+
+vcvt2ph2uns(xm0, ym8, ym16);
+vcvt2ph2uns(xm8, ym16, ym24);
+vcvt2ph2uns(xm16, ym24, ym0);
+vcvt2ph2uns(xm24, ym0, ym8);
+vcvt2ph2uns(xm0, ym1, yword[rax+rcx*1]);
+vcvt2ph2uns(xm0, ym1, yword_b[rax+rcx*1]);
+
+vcvt2ph2uns(ym0, zm8, zm16);
+vcvt2ph2uns(ym8, zm16, zm24);
+vcvt2ph2uns(ym16, zm24, zm0);
+vcvt2ph2uns(ym24, zm0, zm8);
+vcvt2ph2uns(ym0, zm1, zword[rax+rcx*1]);
+vcvt2ph2uns(ym0, zm1, zword_b[rax+rcx*1]);
+
+vcvtbiasbf162bf4s(xm0, xm8, xm16);
+vcvtbiasbf162bf4s(xm8, xm16, xm24);
+vcvtbiasbf162bf4s(xm16, xm24, xm0);
+vcvtbiasbf162bf4s(xm24, xm0, xm8);
+vcvtbiasbf162bf4s(xm0, xm1, xword[rax+rcx*1]);
+vcvtbiasbf162bf4s(xm0, xm1, xword_b[rax+rcx*1]);
+
+vcvtbiasbf162bf4s(xm0, ym8, ym16);
+vcvtbiasbf162bf4s(xm8, ym16, ym24);
+vcvtbiasbf162bf4s(xm16, ym24, ym0);
+vcvtbiasbf162bf4s(xm24, ym0, ym8);
+vcvtbiasbf162bf4s(xm0, ym1, yword[rax+rcx*1]);
+vcvtbiasbf162bf4s(xm0, ym1, yword_b[rax+rcx*1]);
+
+vcvtbiasbf162bf4s(xm0, zm8, zm16);
+vcvtbiasbf162bf4s(xm8, zm16, zm24);
+vcvtbiasbf162bf4s(xm16, zm24, zm0);
+vcvtbiasbf162bf4s(xm24, zm0, zm8);
+vcvtbiasbf162bf4s(xm0, zm1, zword[rax+rcx*1]);
+vcvtbiasbf162bf4s(xm0, zm1, zword_b[rax+rcx*1]);
+
+vcvtbiasph2bf4s(xm0, xm8, xm16);
+vcvtbiasph2bf4s(xm8, xm16, xm24);
+vcvtbiasph2bf4s(xm16, xm24, xm0);
+vcvtbiasph2bf4s(xm24, xm0, xm8);
+vcvtbiasph2bf4s(xm0, xm1, xword[rax+rcx*1]);
+vcvtbiasph2bf4s(xm0, xm1, xword_b[rax+rcx*1]);
+
+vcvtbiasph2bf4s(xm0, ym8, ym16);
+vcvtbiasph2bf4s(xm8, ym16, ym24);
+vcvtbiasph2bf4s(xm16, ym24, ym0);
+vcvtbiasph2bf4s(xm24, ym0, ym8);
+vcvtbiasph2bf4s(xm0, ym1, yword[rax+rcx*1]);
+vcvtbiasph2bf4s(xm0, ym1, yword_b[rax+rcx*1]);
+
+vcvtbiasph2bf4s(xm0, zm8, zm16);
+vcvtbiasph2bf4s(xm8, zm16, zm24);
+vcvtbiasph2bf4s(xm16, zm24, zm0);
+vcvtbiasph2bf4s(xm24, zm0, zm8);
+vcvtbiasph2bf4s(xm0, zm1, zword[rax+rcx*1]);
+vcvtbiasph2bf4s(xm0, zm1, zword_b[rax+rcx*1]);
