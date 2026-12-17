@@ -597,6 +597,9 @@ public:
 	XBYAK_DEFINE_TYPE(101, tAVX10_V2_AUX);
 	XBYAK_DEFINE_TYPE(102, tUSER_MSR);
 	XBYAK_DEFINE_TYPE(103, tAVX10_VPMLDSABFLYDQ);
+	XBYAK_DEFINE_TYPE(104, tACE_OP_FP16);
+	XBYAK_DEFINE_TYPE(105, tACE_OP_FP32);
+	XBYAK_DEFINE_TYPE(106, tACE_OP_FP64);
 
 #undef XBYAK_SPLIT_ID
 #undef XBYAK_DEFINE_TYPE
@@ -796,6 +799,9 @@ public:
 			if (has(tACE) && maxPalette_ >= 2) {
 				getCpuidEx(0x1d, 2, data);
 				aceVersion_ = eax & mask(8);
+				if (eax & (1U << 16)) type_ |= tACE_OP_FP16;
+				if (eax & (1U << 17)) type_ |= tACE_OP_FP32;
+				if (eax & (1U << 18)) type_ |= tACE_OP_FP64;
 			}
 		}
 		setFamily();
