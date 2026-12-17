@@ -28,6 +28,36 @@ CYBOZU_TEST_AUTO(ymm_with_sae)
 	} c;
 }
 
+// AVX10_CVT_BF16 converts have no {er}/{sae} form, and each operand size is tied to the destination
+CYBOZU_TEST_AUTO(avx10_cvt_bf16_bad_operands)
+{
+	struct Code : Xbyak::CodeGenerator {
+		Code()
+		{
+			// single source narrow: (xmm, xmm|ymm) or (ymm, zmm)
+			CYBOZU_TEST_NO_EXCEPTION(vcvtbf162bf8(xmm1, ymm2));
+			CYBOZU_TEST_EXCEPTION(vcvtbf162bf8(xmm1, zmm2), std::exception);
+			CYBOZU_TEST_EXCEPTION(vcvtbf162bf8(ymm1, ymm2), std::exception);
+			CYBOZU_TEST_EXCEPTION(vcvtbf162hf8s(zmm1, zmm2), std::exception);
+			CYBOZU_TEST_EXCEPTION(vcvtbf162uf8(xmm1, xmm2|T_sae), std::exception);
+			CYBOZU_TEST_EXCEPTION(vcvtbf162uf8s(ymm1, zmm2|T_rn_sae), std::exception);
+			// two source narrow: all operands have the same size
+			CYBOZU_TEST_EXCEPTION(vcvt2bf162bf8(xmm1, ymm2, ymm3), std::exception);
+			CYBOZU_TEST_EXCEPTION(vcvt2bf162hf8(zmm1, zmm2, ymm3), std::exception);
+			CYBOZU_TEST_EXCEPTION(vcvt2bf162uf8(zmm1, zmm2, zmm3|T_rn_sae), std::exception);
+			// biased: (xmm, xmm, xmm), (xmm, ymm, ymm), (ymm, zmm, zmm)
+			CYBOZU_TEST_EXCEPTION(vcvtbiasbf162bf8(xmm1, xmm2, ymm3), std::exception);
+			CYBOZU_TEST_EXCEPTION(vcvtbiasbf162hf8(zmm1, zmm2, zmm3), std::exception);
+			CYBOZU_TEST_EXCEPTION(vcvtbiasbf162hf8s(ymm1, zmm2, zmm3|T_sae), std::exception);
+			// widen: (xmm, xmm), (ymm, xmm), (zmm, ymm); no broadcast
+			CYBOZU_TEST_EXCEPTION(vcvtbf82bf16(xmm1, ymm2), std::exception);
+			CYBOZU_TEST_EXCEPTION(vcvthf82bf16(zmm1, zmm2), std::exception);
+			CYBOZU_TEST_EXCEPTION(vcvthf82bf16(zmm1, xmm2), std::exception);
+			CYBOZU_TEST_EXCEPTION(vcvtbf82bf16(xmm1, ptr_b[rax]), std::exception);
+		}
+	} c;
+}
+
 CYBOZU_TEST_AUTO(vmpsadbw)
 {
 	struct Code : Xbyak::CodeGenerator {
