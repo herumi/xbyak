@@ -1259,6 +1259,133 @@ void putAVX10_3_interleave()
 	}
 }
 
+// AVX10_V2_AUX (defined in the ACE v1 spec, part of the AVX10.3 baseline)
+void putFp8()
+{
+	{
+		const struct Tbl {
+			const char *name;
+			uint64_t prefix;
+			uint8_t code;
+		} tbl[] = {
+			{ "vcvtps2bf8",    T_F3, 0x39 },
+			{ "vcvtps2bf8s",   T_F3, 0x3B },
+			{ "vcvtps2hf8",    T_F3, 0x38 },
+			{ "vcvtps2hf8s",   T_F3, 0x3A },
+			{ "vcvtrops2hf8",  T_66, 0x38 },
+			{ "vcvtrops2hf8s", T_66, 0x3A },
+		};
+		for (size_t i = 0; i < NUM_OF_ARRAY(tbl); i++) {
+			const Tbl& p = tbl[i];
+			std::string s = type2String(T_MUST_EVEX | T_MAP5 | T_W0 | T_YMM | T_B32 | p.prefix);
+			printf("void %s(const Xmm& x, const Operand& op) { opCvt_xx_yx_zx(x, op, %s, 0x%02X); }\n", p.name, s.c_str(), p.code);
+		}
+	}
+
+	{
+		const struct Tbl {
+			const char *name;
+			uint8_t code;
+		} tbl[] = {
+			{ "vcvtbiasps2bf8",  0x39 },
+			{ "vcvtbiasps2bf8s", 0x3B },
+			{ "vcvtbiasps2hf8",  0x38 },
+			{ "vcvtbiasps2hf8s", 0x3A },
+		};
+		std::string s = type2String(T_MUST_EVEX | T_MAP5 | T_W0 | T_YMM | T_B32);
+		for (size_t i = 0; i < NUM_OF_ARRAY(tbl); i++) {
+			const Tbl& p = tbl[i];
+			printf("void %s(const Xmm& x1, const Xmm& x2, const Operand& op) "
+				"{ opCvtBias(x1, x2, op, %s, 0x%02X, true); }\n", p.name, s.c_str(), p.code);
+		}
+	}
+
+	{
+		const struct Tbl {
+			const char *name;
+			uint64_t w;
+		} tbl[] = {
+			{ "vcvtbf82ps", T_EW1 },
+			{ "vcvthf82ps", T_W0 },
+		};
+		for (size_t i = 0; i < NUM_OF_ARRAY(tbl); i++) {
+			const Tbl& p = tbl[i];
+			std::string s = type2String(T_MUST_EVEX | T_MAP5 | T_YMM | T_N4 | T_N_VL | p.w);
+			printf("void %s(const Xmm& x, const Operand& op) "
+				"{ opX_XM(op, x, %s, 0x36); }\n", p.name, s.c_str());
+		}
+	}
+
+	{
+		std::string s = type2String(T_MUST_EVEX | T_MAP5 | T_YMM | T_N8 | T_N_VL | T_W0);
+		printf("void vcvtbf42hf8(const Xmm& x, const Operand& op) "
+			"{ opCvt_xx_xy_yz(x, op, %s, 0x37); }\n", s.c_str());
+	}
+
+	{
+		const struct Tbl {
+			const char *name;
+			uint64_t w;
+		} tbl[] = {
+			{ "vcvtbf62hf8", T_EW1 },
+			{ "vcvthf62hf8", T_W0 },
+		};
+		for (size_t i = 0; i < NUM_OF_ARRAY(tbl); i++) {
+			const Tbl& p = tbl[i];
+			std::string s = type2String(T_MUST_EVEX | T_MAP5 | T_66 | T_YMM | p.w);
+			printf("void %s(const Xmm& x, const Xmm& op) { opVex(x, 0, op, %s, 0x37); }\n", p.name, s.c_str());
+		}
+	}
+
+	// ModRM.reg carries the source and ModRM.rm the destination here -- reversed from the plain
+	// RM shape used by VCVTBF62HF8/VCVTHF62HF8 above, hence opVex(op, 0, x, ...) with x and op
+	// swapped relative to that call.
+	{
+		const struct Tbl {
+			const char *name;
+			uint64_t w;
+			uint8_t code;
+		} tbl[] = {
+			{ "vcvtbf82bf6s", T_EW1, 0x3E },
+			{ "vcvthf82hf6s", T_W0,  0x3C },
+		};
+		for (size_t i = 0; i < NUM_OF_ARRAY(tbl); i++) {
+			const Tbl& p = tbl[i];
+			std::string s = type2String(T_MUST_EVEX | T_NO_MASK | T_MAP5 | T_F3 | T_YMM | p.w);
+			printf("void %s(const Xmm& x, const Xmm& op) { opVex(op, 0, x, %s, 0x%02X); }\n", p.name, s.c_str(), p.code);
+		}
+	}
+
+	// vcvt*bf4s: dst grows with src (opCvt_xx_xy_yz), unlike vpmovssdb (opX_XM); T_M_K intentionally
+	// omitted since that family has no masked-memory-destination form.
+	{
+		const struct Tbl {
+			const char *name;
+			uint64_t type;
+			uint8_t code;
+			bool mode;
+		} tbl[] = {
+			{ "vcvtbf82bf4s", T_MUST_EVEX | T_NO_MASK | T_MAP5 | T_F3 | T_YMM | T_N8 | T_N_VL | T_EW1, 0x3D, true },
+			{ "vcvthf82bf4s", T_MUST_EVEX | T_NO_MASK | T_MAP5 | T_F3 | T_YMM | T_N8 | T_N_VL | T_W0, 0x3D, true },
+			{ "vpmovssdb",    T_MUST_EVEX | T_F3 | T_0F38 | T_YMM | T_W0 | T_N4 | T_N_VL | T_M_K, 0x41, false },
+		};
+		for (size_t i = 0; i < NUM_OF_ARRAY(tbl); i++) {
+			const Tbl& p = tbl[i];
+			std::string s = type2String(p.type);
+			if (p.mode) {
+				printf("void %s(const Operand& op, const Xmm& x) { opCvt_xx_xy_yz(x, op, %s, 0x%02X); }\n", p.name, s.c_str(), p.code);
+			} else {
+				printf("void %s(const Operand& op, const Xmm& x) { opX_XM(op, x, %s, 0x%02X); }\n", p.name, s.c_str(), p.code);
+			}
+		}
+	}
+
+	{
+		std::string s = type2String(T_MUST_EVEX | T_0F3A | T_YMM | T_W0);
+		printf("void vunpackb(const Xmm& x, const Operand& op, uint8_t imm) { opAVX_X_XM_IMM(x, op, %s, 0x3D, imm); }\n", s.c_str());
+	}
+}
+
 int main(int argc, char *[])
 {
 	bool only64bit = argc == 2;
@@ -1289,4 +1416,5 @@ int main(int argc, char *[])
 	putAVX10_2();
 	putAVX10_3();
 	putAVX10_3_interleave();
+	putFp8();
 }
