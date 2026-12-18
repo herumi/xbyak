@@ -938,3 +938,65 @@ vcvtbiasph2bf4s(xm16, zm24, zm0);
 vcvtbiasph2bf4s(xm24, zm0, zm8);
 vcvtbiasph2bf4s(xm0, zm1, zword[rax+rcx*1]);
 vcvtbiasph2bf4s(xm0, zm1, zword_b[rax+rcx*1]);
+
+// disp8*N
+vcvtbf162bf8(xm0|k1, xword[rcx+0x7f0]);
+vcvtbf162bf8(xm0|k1, xword[rdx-0x800]);
+vcvtbf162bf8(xm0|k1, yword[rcx+0xfe0]);
+vcvtbf162bf8(xm0|k1, yword[rdx-0x1000]);
+vcvtbf162bf8(ym0|k1, zword[rcx+0x1fc0]);
+vcvtbf162bf8(ym0|k1, zword[rdx-0x2000]);
+vcvtbf162bf8(ym0|k1, zword_b[rcx+0xfe]);
+vcvtbf162bf8(ym0|k1, zword_b[rdx-0x100]);
+
+vcvt2bf162bf8(xm0|k1, xm1, xword[rcx+0x7f0]);
+vcvt2bf162bf8(xm0|k1, xm1, xword[rdx-0x800]);
+vcvt2bf162bf8(ym0|k1, ym1, yword[rcx+0xfe0]);
+vcvt2bf162bf8(ym0|k1, ym1, yword[rdx-0x1000]);
+vcvt2bf162bf8(zm0|k1, zm1, zword[rcx+0x1fc0]);
+vcvt2bf162bf8(zm0|k1, zm1, zword[rdx-0x2000]);
+vcvt2bf162bf8(zm0|k1, zm1, zword_b[rcx+0xfe]);
+vcvt2bf162bf8(zm0|k1, zm1, zword_b[rdx-0x100]);
+
+vcvtbiasbf162bf8(xm0|k1, xm1, xword[rcx+0x7f0]);
+vcvtbiasbf162bf8(xm0|k1, xm1, xword[rdx-0x800]);
+vcvtbiasbf162bf8(xm0|k1, ym1, yword[rcx+0xfe0]);
+vcvtbiasbf162bf8(xm0|k1, ym1, yword[rdx-0x1000]);
+vcvtbiasbf162bf8(ym0|k1, zm1, zword[rcx+0x1fc0]);
+vcvtbiasbf162bf8(ym0|k1, zm1, zword[rdx-0x2000]);
+vcvtbiasbf162bf8(ym0|k1, zm1, zword_b[rcx+0xfe]);
+vcvtbiasbf162bf8(ym0|k1, zm1, zword_b[rdx-0x100]);
+
+vcvtbf82bf16(xm0|k1, qword[rcx+0x3f8]);
+vcvtbf82bf16(xm0|k1, qword[rdx-0x400]);
+vcvtbf82bf16(ym0|k1, xword[rcx+0x7f0]);
+vcvtbf82bf16(ym0|k1, xword[rdx-0x800]);
+vcvtbf82bf16(zm0|k1, yword[rcx+0xfe0]);
+vcvtbf82bf16(zm0|k1, yword[rdx-0x1000]);
+
+vcvtph2bf4s(xm0, xword[rcx+0x7f0]);
+vcvtph2bf4s(xm0, xword[rdx-0x800]);
+vcvtph2bf4s(xm0, yword[rcx+0xfe0]);
+vcvtph2bf4s(xm0, yword[rdx-0x1000]);
+vcvtph2bf4s(xm0, zword[rcx+0x1fc0]);
+vcvtph2bf4s(xm0, zword[rdx-0x2000]);
+vcvtph2bf4s(xm0, zword_b[rcx+0xfe]);
+vcvtph2bf4s(xm0, zword_b[rdx-0x100]);
+
+vcvt2ph2bf4s(xm0, xm1, xword[rcx+0x7f0]);
+vcvt2ph2bf4s(xm0, xm1, xword[rdx-0x800]);
+vcvt2ph2bf4s(xm0, ym1, yword[rcx+0xfe0]);
+vcvt2ph2bf4s(xm0, ym1, yword[rdx-0x1000]);
+vcvt2ph2bf4s(ym0, zm1, zword[rcx+0x1fc0]);
+vcvt2ph2bf4s(ym0, zm1, zword[rdx-0x2000]);
+vcvt2ph2bf4s(ym0, zm1, zword_b[rcx+0xfe]);
+vcvt2ph2bf4s(ym0, zm1, zword_b[rdx-0x100]);
+
+vcvtbiasph2bf4s(xm0, xm1, xword[rcx+0x7f0]);
+vcvtbiasph2bf4s(xm0, xm1, xword[rdx-0x800]);
+vcvtbiasph2bf4s(xm0, ym1, yword[rcx+0xfe0]);
+vcvtbiasph2bf4s(xm0, ym1, yword[rdx-0x1000]);
+vcvtbiasph2bf4s(xm0, zm1, zword[rcx+0x1fc0]);
+vcvtbiasph2bf4s(xm0, zm1, zword[rdx-0x2000]);
+vcvtbiasph2bf4s(xm0, zm1, zword_b[rcx+0xfe]);
+vcvtbiasph2bf4s(xm0, zm1, zword_b[rdx-0x100]);

@@ -301,3 +301,23 @@ vbitrev(zm8|k5, zm16);
 vbitrev(zm16|k6, zm24);
 vbitrev(zm24|k7|T_z, zm0);
 vbitrev(zm0|k1, zword[rax+rcx*1]);
+
+// disp8*N
+vpinterleavelb(xm0|k1, xm1, xword[rcx+0x7f0]);
+vpinterleavelb(xm0|k1, xm1, xword[rdx-0x800]);
+vpinterleavelb(ym0|k1, ym1, yword[rcx+0xfe0]);
+vpinterleavelb(ym0|k1, ym1, yword[rdx-0x1000]);
+vpinterleavelb(zm0|k1, zm1, zword[rcx+0x1fc0]);
+vpinterleavelb(zm0|k1, zm1, zword[rdx-0x2000]);
+
+vbmacxor16x16x16(ym0, ym1, yword[rcx+0xfe0]);
+vbmacxor16x16x16(ym0, ym1, yword[rdx-0x1000]);
+vbmacxor16x16x16(zm0, zm1, zword[rcx+0x1fc0]);
+vbmacxor16x16x16(zm0, zm1, zword[rdx-0x2000]);
+
+vbitrev(xm0|k1, xword[rcx+0x7f0]);
+vbitrev(xm0|k1, xword[rdx-0x800]);
+vbitrev(ym0|k1, yword[rcx+0xfe0]);
+vbitrev(ym0|k1, yword[rdx-0x1000]);
+vbitrev(zm0|k1, zword[rcx+0x1fc0]);
+vbitrev(zm0|k1, zword[rdx-0x2000]);
