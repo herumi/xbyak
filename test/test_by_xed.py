@@ -448,6 +448,9 @@ def parseNmemonic(s):
     # xed special format : xmm8+3
     elif e[:-2] in g_xmmTbl and e.endswith('+3'):
       args.append(Reg(e[:-2]))
+    # zmm?+1 (top1pd)
+    elif e[:-2] in g_xmmTbl and e.endswith('+1') and e.startswith('zmm'):
+      args.append(Reg(e[:-2]))
     # tmm?+1
     elif e[:-2] in g_tmmTbl and e.endswith('+1'):
       args.append(Reg(e[:-2]))

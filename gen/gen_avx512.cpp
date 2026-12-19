@@ -465,6 +465,12 @@ void putX_X_XM_IMM()
 		{ 0x74, "vcvt2ph2bf8s", T_MUST_EVEX | T_F2 | T_MAP5 | T_W0 | T_YMM | T_B16 | T_N16 | T_N_VL, false },
 		{ 0x18, "vcvt2ph2hf8", T_MUST_EVEX | T_F2 | T_MAP5 | T_W0 | T_YMM | T_B16 | T_N16 | T_N_VL, false },
 		{ 0x1B, "vcvt2ph2hf8s", T_MUST_EVEX | T_F2 | T_MAP5 | T_W0 | T_YMM | T_B16 | T_N16 | T_N_VL, false },
+		{ 0x74, "vcvt2bf162bf8", T_MUST_EVEX | T_F2 | T_0F38 | T_EW1 | T_YMM | T_B16 | T_N16 | T_N_VL, false },
+		{ 0x74, "vcvt2bf162bf8s", T_MUST_EVEX | T_F2 | T_MAP5 | T_EW1 | T_YMM | T_B16 | T_N16 | T_N_VL, false },
+		{ 0x18, "vcvt2bf162hf8", T_MUST_EVEX | T_F2 | T_MAP5 | T_EW1 | T_YMM | T_B16 | T_N16 | T_N_VL, false },
+		{ 0x1B, "vcvt2bf162hf8s", T_MUST_EVEX | T_F2 | T_MAP5 | T_EW1 | T_YMM | T_B16 | T_N16 | T_N_VL, false },
+		{ 0x16, "vcvt2bf162uf8", T_MUST_EVEX | T_F2 | T_MAP5 | T_EW1 | T_YMM | T_B16 | T_N16 | T_N_VL, false },
+		{ 0x17, "vcvt2bf162uf8s", T_MUST_EVEX | T_F2 | T_MAP5 | T_EW1 | T_YMM | T_B16 | T_N16 | T_N_VL, false },
 
 		{ 0x52, "vdpphps", T_MUST_EVEX | T_0F38 | T_W0 | T_YMM | T_B32, false },
 		{ 0x52, "vminmaxbf16", T_MUST_EVEX | T_F2 | T_0F3A | T_W0 | T_YMM | T_B16, true },
@@ -911,6 +917,7 @@ void putX_XM_IMM()
 		{ 0x56, "vreducebf16", T_MUST_EVEX | T_F2 | T_0F3A | T_W0 | T_YMM | T_B16, true },
 		{ 0x08, "vrndscalebf16", T_MUST_EVEX | T_F2 | T_0F3A | T_W0 | T_YMM | T_B16, true },
 		{ 0x4E, "vrsqrtbf16", T_MUST_EVEX | T_MAP6 | T_W0 | T_YMM | T_B16, false },
+		{ 0x81, "vbitrev", T_MUST_EVEX | T_MAP6 | T_W0 | T_YMM, false },
 	};
 	for (size_t i = 0; i < NUM_OF_ARRAY(tbl); i++) {
 		const Tbl *p = &tbl[i];
@@ -1105,6 +1112,10 @@ void putAVX10_2()
 		{ 0x74, "vcvtbiasph2bf8s", T_MUST_EVEX | T_MAP5 | T_W0 |T_YMM | T_B16 },
 		{ 0x18, "vcvtbiasph2hf8", T_MUST_EVEX | T_MAP5 | T_W0 | T_YMM | T_B16 },
 		{ 0x1B, "vcvtbiasph2hf8s", T_MUST_EVEX | T_MAP5 | T_W0 | T_YMM | T_B16 },
+		{ 0x74, "vcvtbiasbf162bf8", T_MUST_EVEX | T_0F38 | T_EW1 | T_YMM | T_B16 },
+		{ 0x74, "vcvtbiasbf162bf8s", T_MUST_EVEX | T_MAP5 | T_EW1 | T_YMM | T_B16 },
+		{ 0x18, "vcvtbiasbf162hf8", T_MUST_EVEX | T_MAP5 | T_EW1 | T_YMM | T_B16 },
+		{ 0x1B, "vcvtbiasbf162hf8s", T_MUST_EVEX | T_MAP5 | T_EW1 | T_YMM | T_B16 },
 	};
 	for (size_t i = 0; i < NUM_OF_ARRAY(tbl1); i++) {
 		const Tbl *p = &tbl1[i];
@@ -1112,12 +1123,20 @@ void putAVX10_2()
 		printf("void %s(const Xmm& x1, const Xmm& x2, const Operand& op) { opCvtBias(x1, x2, op, %s, 0x%02X); }\n" , p->name, s.c_str(), p->code);
 	}
 	puts("void vcvthf82ph(const Xmm& x, const Operand& op) { opCvt_xx_xy_yz(x, op, T_MUST_EVEX|T_F2|T_MAP5|T_W0|T_YMM|T_N8|T_N_VL, 0x1E); }");
+	puts("void vcvtbf82bf16(const Xmm& x, const Operand& op) { opCvt_xx_xy_yz(x, op, T_MUST_EVEX|T_F2|T_MAP5|T_EW1|T_YMM|T_N8|T_N_VL, 0x1F); }");
+	puts("void vcvthf82bf16(const Xmm& x, const Operand& op) { opCvt_xx_xy_yz(x, op, T_MUST_EVEX|T_F2|T_MAP5|T_W0|T_YMM|T_N8|T_N_VL, 0x1F); }");
 
 	const Tbl tbl2[] = {
 		{ 0x74, "vcvtph2bf8", T_MUST_EVEX | T_F3 | T_0F38 | T_W0 | T_YMM | T_B16 },
 		{ 0x74, "vcvtph2bf8s", T_MUST_EVEX | T_F3 |T_MAP5 | T_W0 | T_YMM | T_B16 },
 		{ 0x18, "vcvtph2hf8", T_MUST_EVEX | T_F3 |T_MAP5 | T_W0 | T_YMM | T_B16 },
 		{ 0x1B, "vcvtph2hf8s", T_MUST_EVEX | T_F3 |T_MAP5 | T_W0 | T_YMM | T_B16 },
+		{ 0x74, "vcvtbf162bf8", T_MUST_EVEX | T_F3 | T_0F38 | T_EW1 | T_YMM | T_B16 },
+		{ 0x74, "vcvtbf162bf8s", T_MUST_EVEX | T_F3 | T_MAP5 | T_EW1 | T_YMM | T_B16 },
+		{ 0x18, "vcvtbf162hf8", T_MUST_EVEX | T_F3 | T_MAP5 | T_EW1 | T_YMM | T_B16 },
+		{ 0x1B, "vcvtbf162hf8s", T_MUST_EVEX | T_F3 | T_MAP5 | T_EW1 | T_YMM | T_B16 },
+		{ 0x16, "vcvtbf162uf8", T_MUST_EVEX | T_F3 | T_MAP5 | T_EW1 | T_YMM | T_B16 },
+		{ 0x17, "vcvtbf162uf8s", T_MUST_EVEX | T_F3 | T_MAP5 | T_EW1 | T_YMM | T_B16 },
 	};
 	for (size_t i = 0; i < NUM_OF_ARRAY(tbl2); i++) {
 		const Tbl *p = &tbl2[i];
@@ -1242,6 +1261,7 @@ void putTop()
 		uint8_t code;
 		bool imm;
 	} tbl[] = {
+		// ACE 1
 		{ "top2bf16ps", T_F3|T_0F38|T_MUST_EVEX|T_W0, 0x5C, false },
 		{ "top4bssd",   T_F2|T_0F38|T_MUST_EVEX|T_W0, 0x5E, false },
 		{ "top4bsud",   T_F3|T_0F38|T_MUST_EVEX|T_W0, 0x5E, false },
@@ -1253,6 +1273,19 @@ void putTop()
 		{ "top4mxhbf8ps", T_F3|T_0F3A|T_MUST_EVEX|T_W0, 0x8D, true },
 		{ "top4mxhf8ps",  T_66|T_0F3A|T_MUST_EVEX|T_W0, 0x8D, true },
 		{ "top4mxbssps",  T_F2|T_0F3A|T_MUST_EVEX|T_W0, 0x8F, true },
+
+		// ACE 2
+		{ "top2phps",     T_F2|T_0F38|T_MUST_EVEX|T_W0, 0x5C, false },
+		{ "top4mxbsups",  T_F3|T_0F3A|T_MUST_EVEX|T_W0, 0x8F, true },
+		{ "top4mxbusps",  T_66|T_0F3A|T_MUST_EVEX|T_W0, 0x8F, true },
+		{ "top4mxbuups",  T_0F3A|T_MUST_EVEX|T_W0,      0x8F, true },
+		{ "top8fmxbf4ps", T_F3|T_0F3A|T_MUST_EVEX|T_W0, 0x8C, true },
+		{ "top8fmxnssps", T_F2|T_0F3A|T_MUST_EVEX|T_W0, 0x8E, true },
+		{ "top8fmxnsups", T_F3|T_0F3A|T_MUST_EVEX|T_W0, 0x8E, true },
+		{ "top8fmxnusps", T_66|T_0F3A|T_MUST_EVEX|T_W0, 0x8E, true },
+		{ "top8fmxnuups", T_0F3A|T_MUST_EVEX|T_W0,      0x8E, true },
+		{ "top1ps",       T_0F38|T_MUST_EVEX|T_ER_Z|T_W0, 0x48, false },
+		// { "top1pd" } entry is added explicitly in the generator due to odd-guards needed
 	};
 	for (size_t i = 0; i < NUM_OF_ARRAY(tbl); i++) {
 		const Tbl& t = tbl[i];
@@ -1263,8 +1296,74 @@ void putTop()
 			printf("void %s(const Tmm& t1, const Zmm& z2, const Zmm& z3) { opVex(t1, &z3, z2, %s, 0x%02X); }\n", t.name, s.c_str(), t.code);
 		}
 	}
+	// A-source is the zmm pair (z2, z2+1); z2 must be even
+	std::string s = type2String(T_F2|T_0F38|T_MUST_EVEX|T_ER_Z|T_EW1);
+	printf("void top1pd(const Tmm& t1, const Zmm& z2, const Zmm& z3) { if (z2.getIdx() & 1) XBYAK_THROW(ERR_BAD_COMBINATION) opVex(t1, &z3, z2, %s, 0x48); }\n", s.c_str());
 }
 
+void putAVX10_3()
+{
+	// AVX10_INT4_FP4 : no opmask
+	const struct Tbl {
+		uint8_t code;
+		const char *name;
+		uint64_t type;
+		int mode; // 0 : (x, x/y/z), 1 : (x, x, x), (x, y, y), (y, z, z), 2 : (x, x, x), (x, y, y), (x, z, z)
+	} tbl[] = {
+		{ 0x76, "vcvtph2bf4s", T_MUST_EVEX | T_NO_MASK | T_F3 | T_MAP5 | T_W0 | T_YMM | T_B16, 0 },
+		{ 0x77, "vcvtph2sns", T_MUST_EVEX | T_NO_MASK | T_F3 | T_MAP5 | T_W0 | T_YMM | T_B16, 0 },
+		{ 0x75, "vcvtph2uns", T_MUST_EVEX | T_NO_MASK | T_F3 | T_MAP5 | T_W0 | T_YMM | T_B16, 0 },
+		{ 0x76, "vcvtbf162bf4s", T_MUST_EVEX | T_NO_MASK | T_F3 | T_MAP5 | T_EW1 | T_YMM | T_B16, 0 },
+		{ 0x77, "vcvtbf162sns", T_MUST_EVEX | T_NO_MASK | T_F3 | T_MAP5 | T_EW1 | T_YMM | T_B16, 0 },
+		{ 0x75, "vcvtbf162uns", T_MUST_EVEX | T_NO_MASK | T_F3 | T_MAP5 | T_EW1 | T_YMM | T_B16, 0 },
+
+		{ 0x76, "vcvt2ph2bf4s", T_MUST_EVEX | T_NO_MASK | T_F2 | T_MAP5 | T_W0 | T_YMM | T_B16, 1 },
+		{ 0x77, "vcvt2ph2sns", T_MUST_EVEX | T_NO_MASK | T_F2 | T_MAP5 | T_W0 | T_YMM | T_B16, 1 },
+		{ 0x75, "vcvt2ph2uns", T_MUST_EVEX | T_NO_MASK | T_F2 | T_MAP5 | T_W0 | T_YMM | T_B16, 1 },
+		{ 0x76, "vcvt2bf162bf4s", T_MUST_EVEX | T_NO_MASK | T_F2 | T_MAP5 | T_EW1 | T_YMM | T_B16, 1 },
+		{ 0x77, "vcvt2bf162sns", T_MUST_EVEX | T_NO_MASK | T_F2 | T_MAP5 | T_EW1 | T_YMM | T_B16, 1 },
+		{ 0x75, "vcvt2bf162uns", T_MUST_EVEX | T_NO_MASK | T_F2 | T_MAP5 | T_EW1 | T_YMM | T_B16, 1 },
+
+		{ 0x76, "vcvtbiasph2bf4s", T_MUST_EVEX | T_NO_MASK | T_MAP5 | T_W0 | T_YMM | T_B16, 2 },
+		{ 0x76, "vcvtbiasbf162bf4s", T_MUST_EVEX | T_NO_MASK | T_MAP5 | T_EW1 | T_YMM | T_B16, 2 },
+	};
+	for (size_t i = 0; i < NUM_OF_ARRAY(tbl); i++) {
+		const Tbl& p = tbl[i];
+		std::string s = type2String(p.type);
+		switch (p.mode) {
+		case 0:
+			printf("void %s(const Xmm& x, const Operand& op) { opCvt_xx_yx_zx(x, op, %s, 0x%02X); }\n", p.name, s.c_str(), p.code);
+			break;
+		case 1:
+			printf("void %s(const Xmm& x1, const Xmm& x2, const Operand& op) { opCvtBias(x1, x2, op, %s, 0x%02X); }\n", p.name, s.c_str(), p.code);
+			break;
+		default:
+			printf("void %s(const Xmm& x1, const Xmm& x2, const Operand& op) { opCvtBias(x1, x2, op, %s, 0x%02X, true); }\n", p.name, s.c_str(), p.code);
+			break;
+		}
+	}
+	puts("void vbmacxor16x16x16(const Ymm& y1, const Ymm& y2, const Operand& op) { opAVX_X_X_XM(y1, y2, op, T_MUST_EVEX | T_NO_MASK | T_MAP6 | T_EW1 | T_YMM, 0x80); }");
+	puts("void vbmacor16x16x16(const Ymm& y1, const Ymm& y2, const Operand& op) { opAVX_X_X_XM(y1, y2, op, T_MUST_EVEX | T_NO_MASK | T_MAP6 | T_W0 | T_YMM, 0x80); }");
+}
+
+void putAVX10_3_interleave()
+{
+	const struct Tbl {
+		uint8_t code;
+		const char *name;
+	} tbl[] = {
+		{ 0x60, "vpinterleavelb" },
+		{ 0x61, "vpinterleavelw" },
+		{ 0x68, "vpinterleavehb" },
+		{ 0x69, "vpinterleavehw" },
+	};
+	for (size_t i = 0; i < NUM_OF_ARRAY(tbl); i++) {
+		const Tbl& p = tbl[i];
+		printf("void %s(const Xmm& x1, const Xmm& x2, const Operand& op) { opAVX_X_X_XM(x1, x2, op, T_MUST_EVEX | T_66 | T_MAP6 | T_W0 | T_YMM, 0x%02X); }\n", p.name, p.code);
+	}
+}
+
+// AVX10_V2_AUX (defined in the ACE v1 spec, part of the AVX10.3 baseline)
 void putFp8()
 {
 	{
@@ -1399,11 +1498,10 @@ int main(int argc, char *[])
 	if (only64bit) {
 		putAMX_TTRorI();
 		putVmovrs();
-		// ACE 1.15
+		// ACE
 		putBsr();
 		putTileMov();
 		putTop();
-		putFp8();
 		return 0;
 	}
 	putVcmp();
@@ -1424,4 +1522,7 @@ int main(int argc, char *[])
 	putScatter();
 	putFP16();
 	putAVX10_2();
+	putAVX10_3();
+	putAVX10_3_interleave();
+	putFp8();
 }

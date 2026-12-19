@@ -27,7 +27,7 @@ endif
 ifeq ($(BIT),64)
 	TARGET += jmp64.exe address64.exe apx.exe mmap_allocator.exe
 	TARGET += sf_test.exe cpumask_test.exe
-	TARGET += ace_1.exe
+	TARGET += ace_1.exe ace_2.exe
 endif
 
 all: $(TARGET)
@@ -75,8 +75,10 @@ cpumask_test.exe: cpumask_test.cpp $(XBYAK_INC)
 	$(CXX) $(CFLAGS) $< -o $@
 ace_1.exe: ace_1.cpp $(XBYAK_INC)
 	$(CXX) $(CFLAGS) $< -o $@
+ace_2.exe: ace_2.cpp $(XBYAK_INC)
+	$(CXX) $(CFLAGS) $< -o $@
 
-TEST_FILES=avx512.txt bf16.txt comp.txt misc.txt convert.txt minmax.txt saturation.txt apx.txt amx.txt avx512old.txt ace_1.txt
+TEST_FILES=avx512.txt bf16.txt comp.txt misc.txt convert.txt minmax.txt saturation.txt apx.txt amx.txt avx512old.txt ace_1.txt ace_2.txt
 TEST32_FILES=avx512old-32.txt
 xed_test: detect_x32.exe
 	@set -e; \
@@ -114,6 +116,7 @@ endif
 	./avx10_test.exe
 	./mmap_allocator.exe
 	./ace_1.exe
+	./ace_2.exe
 endif
 
 test_avx: normalize_prefix.exe

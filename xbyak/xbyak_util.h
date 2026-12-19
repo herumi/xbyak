@@ -597,6 +597,10 @@ public:
 	XBYAK_DEFINE_TYPE(101, tAVX10_V2_AUX);
 	XBYAK_DEFINE_TYPE(102, tUSER_MSR);
 	XBYAK_DEFINE_TYPE(103, tAVX10_VPMLDSABFLYDQ);
+	XBYAK_DEFINE_TYPE(104, tACE_OP_FP16);
+	XBYAK_DEFINE_TYPE(105, tACE_OP_FP32);
+	XBYAK_DEFINE_TYPE(106, tACE_OP_FP64);
+	XBYAK_DEFINE_TYPE(107, tAVX10_BMM);
 
 #undef XBYAK_SPLIT_ID
 #undef XBYAK_DEFINE_TYPE
@@ -785,6 +789,7 @@ public:
 			avx10version_ = ebx & mask(7);
 			if (maxNumSubLeaves >= 1) {
 				getCpuidEx(0x24, 1, data);
+				if (ecx & (1U << 1)) type_ |= tAVX10_BMM;
 				if (ecx & (1U << 2)) type_ |= tAVX10_V1_AUX;
 				if (ecx & (1U << 3)) type_ |= tAVX10_V2_AUX;
 				if (ecx & (1U << 7)) type_ |= tAVX10_VPMLDSABFLYDQ;
@@ -796,6 +801,9 @@ public:
 			if (has(tACE) && maxPalette_ >= 2) {
 				getCpuidEx(0x1d, 2, data);
 				aceVersion_ = eax & mask(8);
+				if (eax & (1U << 16)) type_ |= tACE_OP_FP16;
+				if (eax & (1U << 17)) type_ |= tACE_OP_FP32;
+				if (eax & (1U << 18)) type_ |= tACE_OP_FP64;
 			}
 		}
 		setFamily();
@@ -1388,7 +1396,7 @@ inline uint32_t getGroupAcc(U32Vec& v)
 	if (!GetLogicalProcessorInformationEx(RelationGroup, reinterpret_cast<ProcInfo*>(buf.data()), &len)) {
 		return 0;
 	}
-	const auto& entry = *reinterpret_cast<const ProcInfo*>(buf.data());
+	const ProcInfo& entry = *reinterpret_cast<const ProcInfo*>(buf.data());
 	const GROUP_RELATIONSHIP& gr = entry.Group;
 
 	const uint32_t n = gr.ActiveGroupCount;
@@ -1417,7 +1425,7 @@ static inline uint32_t getCores(std::vector<LogicalCpu>& cpus, bool isHybrid, co
 	uint32_t coreIdx = 0;
 
 	while (p < end) {
-		const auto& entry = *reinterpret_cast<const ProcInfo*>(p);
+		const ProcInfo& entry = *reinterpret_cast<const ProcInfo*>(p);
 		if (entry.Relationship == RelationProcessorCore) {
 			const PROCESSOR_RELATIONSHIP& core = entry.Processor;
 			LogicalCpu cpu;
@@ -1496,7 +1504,7 @@ inline bool initCpuTopology(CpuTopology& cpuTopo)
 	const char *end = p + len;
 
 	while (p < end) {
-		const auto& entry = *reinterpret_cast<const ProcInfo*>(p);
+		const ProcInfo& entry = *reinterpret_cast<const ProcInfo*>(p);
 		if (entry.Relationship == RelationCache) {
 			const CACHE_RELATIONSHIP& cache = entry.Cache;
 			uint32_t type = CACHE_UNKNOWN;
@@ -1514,7 +1522,8 @@ inline bool initCpuTopology(CpuTopology& cpuTopo)
 			if (type != CACHE_UNKNOWN) {
 				CpuMask mask;
 				if (!convertMask(mask, groupAcc, cache)) return false;
-				for (const auto& i : mask) {
+				for (CpuMask::const_iterator it = mask.begin(); it != mask.end(); ++it) {
+					const uint32_t i = *it;
 					if (i >= cpuTopo.logicalCpus_.size()) return false;
 					cpuTopo.logicalCpus_[i].cache[type].size = cache.CacheSize;
 					if (cpuTopo.lineSize_ == 0) cpuTopo.lineSize_ = cache.LineSize;
