@@ -386,6 +386,44 @@ private:
 			logical_cores = numCores_[1];
 
 			/*
+				CPUID leaf 4 EAX[25:14]+1 reports the maximum number of
+				addressable IDs (APIC-ID stride), which can exceed the
+				actual populated logical processor count when IDs are
+				reserved/sparse (e.g. non-SMT Arrow Lake-S P-cores).
+				Collect (2^shift, logical_processors) domains from leaf
+				0x1F (preferred) or leaf 0xB to bound each cache level
+				by the actual populated logical processors in that domain.
+			*/
+			struct TopoDomain {
+				uint32_t maxIds;
+				uint32_t logicalProcs;
+			};
+			const uint32_t maxDomains = 8;
+			TopoDomain domains[maxDomains] = {};
+			uint32_t numDomains = 0;
+			getCpuid(0x0, data);
+			const uint32_t maxBasicLeaf = data[0];
+			const uint32_t candidateLeaves[2] = { 0x1F, 0xB };
+			for (uint32_t li = 0; li < 2 && numDomains == 0; li++) {
+				const uint32_t leaf = candidateLeaves[li];
+				if (maxBasicLeaf < leaf) continue;
+				getCpuidEx(leaf, 0, data);
+				if (data[0] == 0 && data[1] == 0) continue;
+				for (uint32_t sub = 0; sub < maxDomains && numDomains < maxDomains; sub++) {
+					getCpuidEx(leaf, sub, data);
+					const uint32_t levelType = extractBit(data[2], 8, 15);
+					if (levelType == 0) break;
+					const uint32_t shift = extractBit(data[0], 0, 4);
+					const uint32_t lp = extractBit(data[1], 0, 15);
+					if (lp != 0 && shift < 32) {
+						domains[numDomains].maxIds = (1U << shift);
+						domains[numDomains].logicalProcs = lp;
+						numDomains++;
+					}
+				}
+			}
+
+			/*
 				Assumptions:
 				the first level of data cache is not shared (which is the
 				case for every existing architecture) and use this to
@@ -400,6 +438,12 @@ private:
 				if (cacheType == NO_CACHE) break;
 				if (cacheType == DATA_CACHE || cacheType == UNIFIED_CACHE) {
 					uint32_t actual_logical_cores = extractBit(data[0], 14, 25) + 1;
+					for (uint32_t d = 0; d < numDomains; d++) {
+						if (actual_logical_cores <= domains[d].maxIds) {
+							actual_logical_cores = local::min_(actual_logical_cores, domains[d].logicalProcs);
+							break;
+						}
+					}
 					if (logical_cores != 0) { // true only if leaf 0xB is supported and valid
 						actual_logical_cores = local::min_(actual_logical_cores, logical_cores);
 					}
