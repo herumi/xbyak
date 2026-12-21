@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.10)
 
-project(xbyak LANGUAGES CXX VERSION 7.48)
+project(xbyak LANGUAGES CXX VERSION 7.49)
 
 file(GLOB headers xbyak/*.h)
 
