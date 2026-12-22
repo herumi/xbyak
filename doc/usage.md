@@ -74,11 +74,12 @@ vgatherdpd(xmm1, ptr [ebp + 256 + xmm2*4], xmm3);
 ```
 
 **Note**:
-If `XBYAK_ENABLE_OMITTED_OPERAND` is defined, you can use the two-operand version for backward compatibility.
-But the newer version will not support it.
+The two-operand form, which omits the destination, is also available for three-operand instructions.
 ```cpp
-vaddps(xmm2, xmm3); // xmm2 <- xmm2 + xmm3
+vaddps(xmm2, xmm3); // xmm2 <- xmm2 + xmm3 ; the same as vaddps(xmm2, xmm2, xmm3)
+vpaddd(xmm2, xmm3); // xmm2 <- xmm2 + xmm3 ; the same as vpaddd(xmm2, xmm2, xmm3)
 ```
+`XBYAK_ENABLE_OMITTED_OPERAND` is no longer needed and is ignored.
 
 ## AVX-512
 
@@ -547,7 +548,7 @@ Note that the error status is thread-local and shared by all instances of `CodeG
 * **XBYAK64_WIN** is defined on 64bit Windows(VC).
 * **XBYAK64_GCC** is defined on 64bit gcc, cygwin.
 * define **XBYAK_USE_OP_NAMES** on gcc with `-fno-operator-names` if you want to use `and()`, ....
-* define **XBYAK_ENABLE_OMITTED_OPERAND** if you use omitted destination such as `vaddps(xmm2, xmm3);`(deprecated in the future).
+* **XBYAK_ENABLE_OMITTED_OPERAND** is ignored. The omitted destination such as `vaddps(xmm2, xmm3);` is always available.
 * define **XBYAK_UNDEF_JNL** if Bessel function jnl is defined as macro.
 * define **XBYAK_NO_EXCEPTION** for a compiler option `-fno-exceptions`.
 * define **XBYAK_USE_MEMFD** on Linux then /proc/self/maps shows the area used by xbyak.

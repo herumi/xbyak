@@ -1,5 +1,5 @@
 
-    C++用x86(IA-32), x64(AMD64, x86-64) JITアセンブラ Xbyak 7.48
+    C++用x86(IA-32), x64(AMD64, x86-64) JITアセンブラ Xbyak 7.49
 
 -----------------------------------------------------------------------------
 ◎概要
@@ -135,11 +135,12 @@ vaddps(xmm2, xmm3, ptr [rax]); // メモリアクセスはptrで
 vfmadd231pd(xmm1, xmm2, xmm3); // xmm1 <- (xmm2 * xmm3) + xmm1
 
 *注意*
-デスティネーションの省略形はサポートされなくなりました。
+3オペランド命令ではデスティネーションを省略した2オペランド形式も使えます。
 
-vaddps(xmm2, xmm3); // xmm2 <- xmm2 + xmm3
+vaddps(xmm2, xmm3); // xmm2 <- xmm2 + xmm3 ; vaddps(xmm2, xmm2, xmm3)と同じ
+vpaddd(xmm2, xmm3); // xmm2 <- xmm2 + xmm3 ; vpaddd(xmm2, xmm2, xmm3)と同じ
 
-XBYAK_ENABLE_OMITTED_OPERANDを定義すると使えますが、将来はそれも非サポートになるでしょう。
+XBYAK_ENABLE_OMITTED_OPERANDを定義する必要はなくなりました(定義しても無視されます)。
 
 ・AVX-512
 
@@ -407,6 +408,7 @@ sample/{echo,hello}.bfは http://www.kmonos.net/alang/etc/brainfuck.php から
 -----------------------------------------------------------------------------
 ◎履歴
 
+2026/12/21 ver 7.49 Linux版CpuTopology::getPhysicalCoreNum()の修正. 2オペランド省略形を常に有効化(`XBYAK_ENABLE_OMITTED_OPERAND`は不要になり無視される)
 2026/12/19 ver 7.48 ACE v2 and AVX10.3サポート (thanks to busykai)
 2026/12/10 ver 7.47 xed v2026.11.29に従いbsrmov{h,l,f}のdisp8Nを1から64に変更. bsrinit()のサポート
 2026/11/20 ver 7.46 vpmldsabflydq追加. いくつかのエンコーディング長を短く. エラーチェックの厳密化. 詳細はdoc/changelog.md参照

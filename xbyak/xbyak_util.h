@@ -1593,16 +1593,32 @@ inline bool initCpuTopology(CpuTopology& cpuTopo)
 	if (logicalCpuNum >= (1u << XBYAK_CPUMASK_BITN)) return false;
 
 	cpuTopo.logicalCpus_.resize(logicalCpuNum);
-	uint32_t maxPhisicalIdx = 0;
+	uint32_t physicalCoreNum = 0;
 
 	for (uint32_t cpuIdx = 0; cpuIdx < logicalCpuNum; cpuIdx++) {
 		char path[256];
 		LogicalCpu& logCpu = cpuTopo.logicalCpus_[cpuIdx];
 
+		/*
+			coreId is a dense index of the physical core (same as Windows).
+			core_id in sysfs is not used because it may be sparse and
+			is unique only within a package.
+			The logical CPUs of a core are listed in thread_siblings_list,
+			so a CPU that is not the first of the list shares the index
+			already assigned to the first one.
+		*/
 		snprintf(path, sizeof(path),
-			"/sys/devices/system/cpu/cpu%u/topology/core_id", cpuIdx);
-		logCpu.coreId = readIntFromFile(path);
-		maxPhisicalIdx = (std::max)(maxPhisicalIdx, logCpu.coreId);
+			"/sys/devices/system/cpu/cpu%u/topology/thread_siblings_list", cpuIdx);
+		CpuMask siblings;
+		uint32_t firstIdx = cpuIdx;
+		if (parseCpuList(siblings, path) && siblings.begin() != siblings.end()) {
+			firstIdx = *siblings.begin();
+		}
+		if (firstIdx < cpuIdx) {
+			logCpu.coreId = cpuTopo.logicalCpus_[firstIdx].coreId;
+		} else {
+			logCpu.coreId = physicalCoreNum++;
+		}
 
 		logCpu.coreType = Standard;
 
@@ -1717,7 +1733,7 @@ inline bool initCpuTopology(CpuTopology& cpuTopo)
 	// Read coherency line size
 	cpuTopo.lineSize_ = readIntFromFile("/sys/devices/system/cpu/cpu0/cache/index0/coherency_line_size");
 
-	cpuTopo.physicalCoreNum_ = maxPhisicalIdx + 1;
+	cpuTopo.physicalCoreNum_ = physicalCoreNum;
 	return true;
 }
 #else // Other OS (e.g., macOS)

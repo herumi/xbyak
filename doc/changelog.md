@@ -1,4 +1,5 @@
 # History
+* 2026/Dec/21 ver 7.49 fix CpuTopology::getPhysicalCoreNum() for Linux. the two-operand form such as `vaddps(xmm2, xmm3)` is always available (`XBYAK_ENABLE_OMITTED_OPERAND` is no longer necessary and is ignored)
 * 2026/Dec/19 ver 7.48 support for ACE v2 and AVX10.3 (thanks to busykai)
 * 2026/Dec/10 ver 7.47 change disp8N of bsrmov{h,l,f} from 1 to 64 according to xed v2026.11.29 and support bsrinit() without bsr0
 * 2026/Nov/20 ver 7.46

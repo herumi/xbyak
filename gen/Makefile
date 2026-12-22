@@ -16,9 +16,7 @@ gen_avx512: gen_avx512.cpp $(GEN_DEP)
 
 $(TARGET): $(BIN)
 	./gen_code | ./sortline > $@
-	echo "#ifdef XBYAK_ENABLE_OMITTED_OPERAND" >> $@
 	./gen_code omit | ./sortline >> $@
-	echo "#endif" >>$@
 	./gen_code fixed >> $@
 	echo "#ifndef XBYAK_DISABLE_AVX512" >> $@
 	./gen_avx512 | ./sortline >> $@
